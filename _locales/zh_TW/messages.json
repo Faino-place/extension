@@ -1,0 +1,12 @@
+{
+  "extName": {
+    "message": "Faino：邊讀邊留下你的思路",
+    "description": "Extension name shown in the Chrome Web Store and the extensions page. Max 75 characters."
+  },
+  "extensionDescription": {
+    "message": "掉進兔子洞了？留住你的思路：哪一頁把你帶得更遠，哪句話打動了你，你為什麼繼續讀下去。"
+  },
+  "actionTitle": {
+    "message": "開啟 Faino · 記下你的閱讀路徑"
+  }
+}

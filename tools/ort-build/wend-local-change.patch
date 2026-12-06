@@ -1,0 +1,14 @@
+--- a/ort.wasm.mjs
++++ b/ort.wasm.mjs
+@@ -1493,6 +1493,11 @@
+       } else {
+         const wasmModuleFilename = false ? "ort-wasm-simd-threaded.jsep.mjs" : false ? "ort-wasm-simd-threaded.jspi.mjs" : false ? "ort-wasm-simd-threaded.asyncify.mjs" : "ort-wasm-simd-threaded.mjs";
+         const wasmModuleUrl = urlOverride ?? normalizeUrl(wasmModuleFilename, prefixOverride);
++        // Wend change: the Emscripten loader is imported only from this extension's own files, never from another host.
++        const loaderUrl = new URL(wasmModuleUrl ?? fallbackUrl(wasmModuleFilename, prefixOverride), scriptSrc);
++        if (loaderUrl.protocol !== "chrome-extension:" && loaderUrl.origin !== origin) {
++          throw new Error(`ONNX Runtime loader must be a local file, not ${loaderUrl.origin}.`);
++        }
+         const needPreload = !isNode && isMultiThreaded && wasmModuleUrl && !isSameOrigin(wasmModuleUrl, prefixOverride);
+         const url = needPreload ? await preload(wasmModuleUrl) : wasmModuleUrl ?? fallbackUrl(wasmModuleFilename, prefixOverride);
+         return [needPreload ? url : void 0, await dynamicImportDefault(url)];

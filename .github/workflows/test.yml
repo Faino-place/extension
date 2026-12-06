@@ -1,0 +1,35 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install test dependencies (fake-indexeddb, playwright; never shipped)
+        id: deps
+        run: npm ci
+      - name: Tests that need no browser (storage tests use an in-memory IndexedDB)
+        working-directory: tests
+        run: |
+          files=$(ls *.test.mjs | grep -v -x -F -f <(grep -v '^#' browser-tests.txt))
+          node --test $files
+      - name: Install Playwright Chromium
+        id: chromium
+        if: ${{ !cancelled() && steps.deps.outcome == 'success' }}
+        run: npx playwright install chromium
+      - name: Tests that need a real Chromium
+        if: ${{ !cancelled() && steps.chromium.outcome == 'success' }}
+        working-directory: tests
+        run: node --test $(grep -v '^#' browser-tests.txt)

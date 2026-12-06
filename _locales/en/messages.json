@@ -1,0 +1,12 @@
+{
+  "extName": {
+    "message": "Faino: Save Your Train of Thought as You Browse",
+    "description": "Extension name shown in the Chrome Web Store and the extensions page. Max 75 characters."
+  },
+  "extensionDescription": {
+    "message": "Down a rabbit hole? Keep your train of thought: each page that pulled you further, the line that caught you, and why you kept going."
+  },
+  "actionTitle": {
+    "message": "Open Faino · Add steps to your reading path"
+  }
+}

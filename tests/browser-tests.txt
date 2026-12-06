@@ -1,0 +1,7 @@
+# Tests that drive a real Chromium through Playwright. CI runs them after `npx playwright install chromium`;
+# the other tests/*.test.mjs files run in plain Node.
+capture.test.mjs
+graph.test.mjs
+metadata-capture.test.mjs
+post-titles.test.mjs
+v2-large-library.test.mjs

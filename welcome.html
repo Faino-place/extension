@@ -1,0 +1,208 @@
+<!doctype html>
+<!-- Welcome tour. Built by tools/build-welcome.py from the approved mockup (m60); copy lives in src/welcome.js. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to Faino</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="src/welcome.css">
+<link rel="stylesheet" href="src/welcome-scenes.css">
+<script src="src/welcome.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <img class="brand" src="icons/faino-mark.svg" alt="Faino">
+</header>
+<main class="reels" id="reels" tabindex="-1">
+
+    <section class="reel" aria-labelledby="h1" data-n="1">
+      <img class="cut" src="welcome/curl.png" alt="" style="--x:-360px;--top:72%;--w:70px;--rot:0deg">
+      <div class="col">
+        <div class="scene" data-replay aria-hidden="true"><div class="dm"><div class="qq"><p>One evening’s question</p><h4>Why does a zebra have stripes?</h4></div>
+      <div class="strip">
+        <div class="p-zeb fx rise" style="--d:.4s"><svg viewBox="0 0 40 150"><defs><clipPath id="zc"><ellipse cx="20" cy="66" rx="14" ry="24"/></clipPath></defs><ellipse cx="20" cy="66" rx="14" ry="24" fill="#EDEDED"/><g clip-path="url(#zc)" stroke="#121212" stroke-width="2.4" fill="none"><path d="M2 46 Q20 52 38 44"/><path d="M2 53 Q20 60 38 51"/><path d="M2 60 Q20 67 38 58"/><path d="M2 67 Q20 74 38 65"/><path d="M2 74 Q20 81 38 72"/><path d="M2 81 Q20 88 38 79"/></g><rect x="4" y="112" width="32" height="5" fill="rgba(0,0,0,.6)" stroke="#C9F0A0" stroke-width=".6"/></svg><span class="lb">Documentary<br>video</span></div>
+        <div class="p-art fx rise" style="--d:.9s"><i class="h"></i><i></i><i></i><i class="m"></i><i></i><i style="width:70%"></i><i></i><i></i><span class="lb dk">Biology<br>paper</span></div>
+        <div class="p-scan fx rise" style="--d:1.4s"><i class="h"></i><i></i><i class="o"></i><i></i><i></i><i style="width:60%"></i><i></i><i></i><span class="lb dk">Same paper<br>PDF + chart</span></div>
+        <div class="p-ship fx rise" style="--d:1.9s"><svg viewBox="0 0 40 150"><defs><pattern id="dz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="4" height="8" fill="#121212"/></pattern></defs><path d="M2 76 L34 76 L38 70 L30 70 L28 62 L18 62 L16 68 L6 68 Z" fill="url(#dz)" stroke="#121212" stroke-width=".6"/><path d="M0 80 Q10 78 20 80 T40 80" stroke="#999" stroke-width=".5" fill="none"/></svg><span class="lb dk">History<br>warship, 1917</span></div>
+        <div class="p-op fx rise" style="--d:2.4s"><svg viewBox="0 0 40 150"><g fill="none" stroke="#121212" stroke-width="1.6"><path d="M0 30 Q10 24 20 30 T40 30"/><path d="M0 38 Q10 30 20 38 T40 38"/><path d="M0 46 Q10 36 20 46 T40 46"/><path d="M0 54 Q10 42 20 54 T40 54"/><path d="M0 62 Q10 48 20 62 T40 62"/><path d="M0 70 Q10 56 20 70 T40 70"/><path d="M0 78 Q10 66 20 78 T40 78"/><path d="M0 86 Q10 78 20 86 T40 86"/><path d="M0 94 Q10 90 20 94 T40 94"/></g></svg><span class="lb dk">Art<br>op art</span></div>
+        <svg class="thr" viewBox="0 0 220 150" preserveAspectRatio="none"><path class="fx draw" style="--d:2.8s" pathLength="1" d="M10 92 C 30 70, 50 64, 60 70 S 96 92, 110 76 S 140 58, 156 74 S 190 70, 212 50" fill="none" stroke="#C9F0A0" stroke-width="2"/><g fill="#C9F0A0" stroke="#3A2470" stroke-width=".7"><circle cx="20" cy="80" r="2.4"/><circle cx="64" cy="72" r="2.4"/><circle cx="110" cy="76" r="2.4"/><circle cx="156" cy="74" r="2.4"/><circle cx="204" cy="56" r="2.4"/></g></svg>
+      </div></div></div>
+        <div class="meta"><p class="count" data-i18n="count1"></p><button type="button" class="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.9h2.9"/></svg><span data-i18n="replay"></span></button></div>
+        <h2 id="h1" data-i18n-html="h1"></h2>
+        <p class="sub" data-i18n="sub1"></p><p class="begin" data-i18n="begin"></p>
+      </div>
+    </section>
+    <section class="reel" aria-labelledby="h2" data-n="2" id="gate">
+      <img class="cut" src="welcome/mini-moth.png" alt="" style="--x:360px;--top:20%;--w:48px;--rot:-12deg">
+      <div class="col">
+        <div class="gate" role="list">
+          <div class="gk" id="gk-pin" role="listitem"><i aria-hidden="true">1</i><span><b data-i18n="gPin"></b><small id="gk-pin-note" data-i18n="gPinTodo"></small></span></div>
+          <div class="gk" id="gk-access" role="listitem"><i aria-hidden="true">2</i><span><b data-i18n="gAccess"></b><small id="gk-access-note" data-i18n="gAccessTodo"></small>
+            <button type="button" class="ga" id="allow" data-i18n="gAllow"></button></span></div>
+          <div class="gk dim" id="gk-go" role="listitem"><i aria-hidden="true">3</i><span><b data-i18n="gGo"></b><small id="gk-go-note" data-i18n="gGoWait"></small>
+            <button type="button" class="ga" id="gate-next" data-i18n="gGoBtn" disabled></button></span></div>
+        </div>
+        <p class="count" data-i18n="count2"></p>
+        <h2 id="h2" data-i18n-html="h2"></h2>
+        <ol class="steps"><li class="s1"><b>1</b><span data-i18n-html="s2_1"></span></li><li class="s2"><b>2</b><span data-i18n-html="s2_2"></span></li><li class="s3"><b>3</b><span data-i18n-html="s2_3"></span></li></ol>
+        <button type="button" class="skip" id="skip" data-i18n="gSkip"></button>
+      </div>
+    </section>
+    <section class="reel" aria-labelledby="h3" data-n="3">
+      <img class="cut" src="welcome/curl.png" alt="" style="--x:360px;--top:40%;--w:54px;--rot:20deg">
+      <div class="col">
+        <div class="scene" data-replay aria-hidden="true"><div class="dm" data-path='[{"s": 1, "q": ".tbar .tbi", "a": "click"}, {"s": 2, "q": ".ftab", "a": "drag", "dy": 38}, {"s": 3, "q": ".pg mark", "a": "right"}, {"s": 4, "q": ".ftab .x", "a": "click"}]'><div class="tbar"><span class="url">museum.example · dazzle camouflage</span><span class="tbi">f</span></div>
+      <div class="pw fx narrow s1">
+        <div class="pg" style="padding-right:20px"><p class="j">Naval history · 1917</p>
+          <p class="t">Dazzle camouflage</p>
+          <p>Ships were painted in loud, broken stripes. The aim was not to hide them but to <mark class="sweep s3">confuse</mark> an enemy judging their speed and heading.</p>
+          <div class="g" style="margin:4px 0"></div><div class="g" style="margin:4px 0;width:80%"></div><div class="g" style="margin:4px 0"></div></div>
+        <div class="ctx fx rise s3" style="left:30px;top:96px"><div>Back</div><div>Reload</div><hr><div class="on"><b>f</b>Add selected text to Faino…</div><div><b>f</b>Show the reference for this citation</div></div>
+        <div class="ftab" style="top:54px"><span class="x">×</span>f<span class="drag">↕</span></div>
+        <div class="hide fx rise s4" style="top:40px;right:22px"><div>Hide until next visit</div><div>Disable on this domain</div><div>Disable everywhere</div></div>
+      </div>
+      <div class="side fx slide s1" style="top:17px"><h5>Faino</h5>
+        <div class="tabs"><a class="on">Steps 0</a><a>Concepts</a></div>
+        <div class="card"><span class="st">Not added yet</span><b>Dazzle camouflage</b><small>museum.example</small></div>
+        <div class="addb">Add</div></div>
+      <span class="pin fx zoom s1" data-at=".tbar .tbi" data-side="b">1</span><span class="pin fx zoom s2" data-at=".ftab" data-side="l">2</span><span class="pin fx zoom s3" data-at=".ctx .on" data-side="l">3</span><span class="pin fx zoom s4" data-at=".hide" data-side="tl">4</span></div></div>
+        <div class="meta"><p class="count" data-i18n="count3"></p><button type="button" class="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.9h2.9"/></svg><span data-i18n="replay"></span></button></div>
+        <h2 id="h3" data-i18n-html="h3"></h2>
+        <ol class="steps"><li class="s1"><b>1</b><span data-i18n-html="s3_1"></span></li><li class="s2"><b>2</b><span data-i18n-html="s3_2"></span></li><li class="s3"><b>3</b><span data-i18n-html="s3_3"></span></li><li class="s4"><b>4</b><span data-i18n-html="s3_4"></span></li></ol>
+      </div>
+    </section>
+    <section class="reel" aria-labelledby="h4" data-n="4">
+      <img class="cut" src="welcome/caterpillar.png" alt="" style="--x:-400px;--top:78%;--w:130px;--rot:0deg">
+      <div class="col">
+        <div class="scene" data-replay aria-hidden="true"><div class="dm" data-path='[{"s": 1, "q": ".ctl .cc", "a": "click"}, {"s": 2, "q": ".why .on", "a": "click"}, {"s": 3, "q": ".side .addb", "a": "click"}]'><div class="web"><div class="url">video.example · documentary</div>
+        <div class="vid"><div class="stage" style="background:radial-gradient(70% 60% at 50% 40%,#3A3446,#16141B)"></div>
+          <p class="capt fx fade s1"><em>Nobody is quite sure<br>why zebras have stripes.</em></p>
+          <div class="ctl"><i><b style="width:22%"></b></i><s>03:12</s><s class="cc">CC</s></div></div>
+        <p class="vt">Why do zebras have stripes?</p><div class="g"></div>
+        </div>
+      <span class="pin fx zoom s1" data-at=".ctl .cc" data-side="b">1</span>
+      <div class="side"><h5>Zebra stripes</h5>
+        <div class="tabs"><a class="on">Steps 1</a><a>Concepts</a><a>Search</a></div>
+        <p class="lbl">Source quote</p>
+        <div class="q fx rise s2">Nobody is quite sure why zebras have stripes.<span class="tm">Captions read at 03:12</span></div>
+        <p class="lbl">Why you came here</p>
+        <div class="why fx rise s2"><span>Inspiration</span><span class="on">Understand</span><span>Evidence</span><span>Compare</span></div>
+        <p class="lbl">Concepts</p><div class="cn fx rise s2"><span>Stripes</span><span>Camouflage</span></div>
+        <div class="addb fx press s3">Add</div></div>
+      <span class="pin fx zoom s2" data-at=".why" data-side="l">2</span><span class="pin fx zoom s3" data-at=".side .addb" data-side="l">3</span></div></div>
+        <div class="meta"><p class="count" data-i18n="count4"></p><button type="button" class="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.9h2.9"/></svg><span data-i18n="replay"></span></button></div>
+        <h2 id="h4" data-i18n-html="h4"></h2>
+        <ol class="steps"><li class="s1"><b>1</b><span data-i18n-html="s4_1"></span></li><li class="s2"><b>2</b><span data-i18n-html="s4_2"></span></li><li class="s3"><b>3</b><span data-i18n-html="s4_3"></span></li></ol>
+      </div>
+    </section>
+    <section class="reel" aria-labelledby="h5" data-n="5">
+      <img class="cut" src="welcome/resting.png" alt="" style="--x:360px;--top:30%;--w:84px;--rot:-6deg">
+      <div class="col">
+        <div class="scene" data-replay aria-hidden="true"><div class="dm" data-path='[{"s": 1, "q": ".pg mark", "a": "select"}, {"s": 2, "q": ".selp .on", "a": "click"}, {"s": 3, "q": ".ref u", "a": "click"}, {"s": 4, "q": ".side .addb", "a": "hover"}]'><div class="web" style="width:60%"><div class="url">journal.example · article</div>
+        <div class="pg"><p class="j">Biology · article</p>
+          <p class="t">Biting flies and striped coats</p>
+          <p>Horseflies approach striped coats but often fail to land, one of several ideas weighed by <mark class="sweep s1">Caro (2016)</mark>.</p></div>
+        <div class="selp fx rise s1" style="left:30px;top:66px"><b>Caro (2016)</b><div>Add as concept</div><div class="on">Show reference Caro (2016)</div></div><div class="ref fx rise s2" style="left:12px;top:108px;width:118px"><span class="lb">Reference 8</span>Caro, T. (2016). <i><u style="text-decoration-color:#55389E">Zebra Stripes.</u></i> University of Chicago Press.<p class="back">↩ Return to reading position</p></div>
+        <span class="cur-ar" hidden style="left:70px;top:104px">➚</span>
+        <div class="newtab fx rise s3"><span class="tb">press.example · Zebra Stripes</span><div class="bk"><div class="cv2"><i></i><i></i><i></i></div><div><b>Zebra Stripes</b><small>Tim Caro · 2016</small><div class="g" style="margin:3px 0"></div><div class="g" style="margin:3px 0;width:70%"></div></div></div></div>
+      </div>
+      <div class="side" style="width:40%"><h5>Zebra stripes</h5>
+        <div class="tabs"><a class="on">Steps 2</a><a>Concepts</a></div>
+        <ol class="tree"><li><span class="tt">Why do zebras have stripes?</span><span class="wh">understand</span></li>
+          <li class="l1"><span class="tt">Biting flies and striped coats</span><span class="wh">evidence</span></li>
+          </ol>
+        <div class="card nw fx glow s4"><span class="st">Not added yet</span><b>Zebra Stripes</b><small>After Biting flies and striped coats</small></div>
+        <div class="addb fx rise s4">Add</div></div>
+      <span class="pin fx zoom s1" data-at=".selp" data-side="tl">1</span><span class="pin fx zoom s2" data-at=".ref" data-side="tl">2</span><span class="pin fx zoom s3" data-at=".newtab" data-side="tl">3</span><span class="pin fx zoom s4" data-at=".card.nw" data-side="l">4</span></div></div>
+        <div class="meta"><p class="count" data-i18n="count5"></p><button type="button" class="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.9h2.9"/></svg><span data-i18n="replay"></span></button></div>
+        <h2 id="h5" data-i18n-html="h5"></h2>
+        <ol class="steps"><li class="s1"><b>1</b><span data-i18n-html="s5_1"></span></li><li class="s2"><b>2</b><span data-i18n-html="s5_2"></span></li><li class="s3"><b>3</b><span data-i18n-html="s5_3"></span></li><li class="s4"><b>4</b><span data-i18n-html="s5_4"></span></li></ol>
+      </div>
+    </section>
+    <section class="reel" aria-labelledby="h6" data-n="6">
+      <img class="cut" src="welcome/eyed.png" alt="" style="--x:380px;--top:56%;--w:48px;--rot:14deg">
+      <div class="col">
+        <div class="scene" data-replay aria-hidden="true"><div class="dm" data-path='[{"s": 2, "q": ".side .addb", "a": "click"}, {"s": 3, "q": ".ocr div", "a": "click"}]'><div class="web" style="background:#525659"><div class="url" style="background:#3c3f42;color:#ccc">archive.example · scan.pdf</div>
+        <div style="position:absolute;left:10px;right:10px;top:20px;bottom:0;background:#fff;padding:8px 8px">
+          <p style="font:600 6.4px/1.2 var(--serif)">Biting flies and striped coats</p>
+          <div class="g" style="margin:3px 0"></div><div class="g" style="margin:3px 0;width:84%"></div><div class="g" style="margin:3px 0"></div>
+          <div style="position:relative;margin-top:6px;height:96px;border:1px solid #eee">
+            <svg viewBox="0 0 110 96" style="position:absolute;inset:0;width:100%;height:100%"><g stroke="#bbb" stroke-width=".5"><path d="M14 78 H104"/><path d="M14 10 V78"/></g><rect x="30" y="22" width="18" height="56" fill="#555"/><rect x="66" y="52" width="18" height="26" fill="#999"/>
+              <g class="fx fade s2" fill="none" stroke="#8BC34A" stroke-width="1"><rect x="24" y="81" width="30" height="8"/><rect x="60" y="81" width="30" height="8"/><rect x="2" y="2" width="70" height="7"/></g>
+              <g font-family="Georgia,serif" font-size="5" fill="#333"><text x="27" y="87">Striped</text><text x="64" y="87">Plain</text><text x="4" y="8">Fig. 2 · Landings</text></g></svg></div>
+          <div class="g" style="margin:5px 0"></div><div class="g" style="margin:3px 0;width:70%"></div></div></div>
+      <div class="side"><h5>Zebra stripes</h5>
+        <div class="tabs"><a class="on">Steps 3</a><a>Concepts</a></div>
+        
+        <p class="lbl">Text read from the screen</p>
+        <div class="ocr fx rise s3"><div class="on"><i></i>Fig. 2 · Landings</div><div class="on"><i></i>Striped</div><div class="on"><i></i>Plain</div></div>
+        <p class="lbl">Saved with it</p>
+        <div style="height:18px;border:1px solid var(--hair);border-radius:2px;background:#fff linear-gradient(90deg,transparent 30%,#555 30% 46%,transparent 46% 62%,#999 62% 78%,transparent 78%) 0 100%/100% 60% no-repeat"></div>
+        <p class="local fx rise s3">Read on this computer</p>
+        <div class="addb">Add</div></div>
+      <span class="pin fx zoom s1" data-at=".web .url" data-side="r">1</span><span class="pin fx zoom s2" data-at=".web svg" data-side="l">2</span><span class="pin fx zoom s3" data-at=".ocr" data-side="l">3</span></div></div>
+        <div class="meta"><p class="count" data-i18n="count6"></p><button type="button" class="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.9h2.9"/></svg><span data-i18n="replay"></span></button></div>
+        <h2 id="h6" data-i18n-html="h6"></h2>
+        <ol class="steps"><li class="s1"><b>1</b><span data-i18n-html="s6_1"></span></li><li class="s2"><b>2</b><span data-i18n-html="s6_2"></span></li><li class="s3"><b>3</b><span data-i18n-html="s6_3"></span></li></ol>
+      </div>
+    </section>
+    <section class="reel" aria-labelledby="h7" data-n="7">
+      <img class="cut" src="welcome/swallowtail.png" alt="" style="--x:350px;--top:12%;--w:150px;--rot:8deg">
+      <div class="col">
+        <div class="scene" data-replay aria-hidden="true"><div class="dm" data-path='[{"s": 3, "q": ".n5 .hit", "a": "click"}, {"s": 3, "q": ".fitb", "a": "click", "w": 0.6}, {"s": 3, "q": ".fitb", "a": "click", "w": 2.3}]'><div class="bmap">
+      <div class="hd"><b>Path map · 5 steps</b><span class="tools fx fade" style="--d:5.2s"><i>−</i><i>+</i><u class="fitb">Fit</u></span></div>
+      <div class="cv" style="bottom:0;overflow:hidden"><svg class="pm" viewBox="70 50 360 570" preserveAspectRatio="xMidYMid meet"><g class="cam fit"><g class="pn n1 fx fade" style="--d:1.00s"><rect class="hit" x="170" y="67" width="150" height="52" rx="4"/><circle class="dot" cx="180" cy="88" r="5"/><text class="ttl"><tspan x="195" y="82">Why do zebras have</tspan><tspan x="195" y="96">stripes?</tspan></text><text class="dom" x="195" y="113">video.example</text></g><path class="ed fx draw" style="--d:1.30s;--dur:0.6s" pathLength="1" d="M254 116 V158"/><text class="pl  fx fade" style="--d:1.50s" text-anchor="middle"><tspan x="254" y="173">stripes</tspan></text><path class="ed fx draw" style="--d:1.60s;--dur:0.4s" pathLength="1" d="M254 182 V220"/><g class="pn n2 fx fade" style="--d:1.90s"><rect class="hit" x="170" y="230" width="150" height="52" rx="4"/><circle class="dot" cx="180" cy="251" r="5"/><text class="ttl"><tspan x="195" y="245">Biting flies and</tspan><tspan x="195" y="259">striped coats</tspan></text><text class="dom" x="195" y="276">journal.example</text></g><path class="ed fx draw" style="--d:2.20s;--dur:0.6s" pathLength="1" d="M254 280 C254 296 339 292 339 310 V322"/><text class="pl l2 fx fade" style="--d:2.40s" text-anchor="middle"><tspan x="339" y="337">confusing the eye</tspan></text><path class="ed fx draw" style="--d:2.50s;--dur:0.4s" pathLength="1" d="M339 346 V383"/><g class="pn n4 fx fade" style="--d:2.70s"><rect class="hit" x="256" y="393" width="150" height="52" rx="4"/><circle class="dot" cx="266" cy="414" r="5"/><text class="ttl"><tspan x="281" y="408">Dazzle camouflage,</tspan><tspan x="281" y="422">1917</tspan></text><text class="dom" x="281" y="439">museum.example</text></g><path class="ed fx draw" style="--d:3.00s;--dur:0.6s" pathLength="1" d="M339 442 V480"/><text class="pl  fx fade" style="--d:3.10s" text-anchor="middle"><tspan x="339" y="494">pattern and</tspan><tspan x="339" y="507">motion</tspan></text><path class="ed fx draw" style="--d:3.20s;--dur:0.4s" pathLength="1" d="M339 516 V546"/><rect class="selr fx fade" style="--d:5.6s" x="256" y="550" width="150" height="56" rx="4"/><g class="pn n5 fx fade" style="--d:3.30s"><rect class="hit" x="256" y="565" width="150" height="38" rx="4"/><circle class="dot" cx="266" cy="577" r="5"/><text class="ttl"><tspan x="281" y="580">Op art</tspan></text><text class="dom" x="281" y="597">gallery.example</text></g><circle class="dot sel fx fade" style="--d:5.6s" cx="266" cy="577" r="5"/><path class="ed fx draw" style="--d:3.60s;--dur:0.6s" pathLength="1" d="M254 280 C254 296 168 292 168 310 V322"/><text class="pl  fx fade" style="--d:3.80s" text-anchor="middle"><tspan x="168" y="337">stripes</tspan></text><path class="ed fx draw" style="--d:3.90s;--dur:0.4s" pathLength="1" d="M168 346 V383"/><g class="pn n3 fx fade" style="--d:4.00s"><rect class="hit" x="85" y="403" width="150" height="38" rx="4"/><circle class="dot" cx="95" cy="414" r="5"/><text class="ttl"><tspan x="110" y="418">Zebra Stripes</tspan></text><text class="dom" x="110" y="435">Explore later · press.exa…</text></g></g></svg></div>
+    </div>
+    <span class="pin fx zoom s1" data-at=".pl.l2" data-side="r">1</span><span class="pin fx zoom s2" data-at=".n3 .dom" data-side="b">2</span><span class="pin fx zoom s3" data-at=".fitb" data-side="b">3</span></div></div>
+        <div class="meta"><p class="count" data-i18n="count7"></p><button type="button" class="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.9h2.9"/></svg><span data-i18n="replay"></span></button></div>
+        <h2 id="h7" data-i18n-html="h7"></h2>
+        <ol class="steps"><li class="s1"><b>1</b><span data-i18n-html="s7_1"></span></li><li class="s2"><b>2</b><span data-i18n-html="s7_2"></span></li><li class="s3"><b>3</b><span data-i18n-html="s7_3"></span></li></ol>
+      </div>
+    </section>
+    <section class="reel" aria-labelledby="h8" data-n="8">
+      <img class="cut" src="welcome/small-fly.png" alt="" style="--x:380px;--top:66%;--w:48px;--rot:-14deg">
+      <div class="col">
+        <div class="scene" data-replay aria-hidden="true"><div class="dm" data-path='[{"s": 1, "q": ".go", "a": "click"}, {"s": 3, "q": ".exp .on", "a": "click"}]'><div class="web" style="width:56%"><div class="url">gallery.example · op art</div>
+        <div style="margin:4px 6px;height:84px;border:1px solid var(--hair);position:relative;overflow:hidden"><svg viewBox="0 0 120 84" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><g fill="none" stroke="#121212" stroke-width="2.2"><path d="M0 6 Q30 0 60 6 T120 6"/><path d="M0 14 Q30 4 60 14 T120 14"/><path d="M0 22 Q30 8 60 22 T120 22"/><path d="M0 30 Q30 12 60 30 T120 30"/><path d="M0 38 Q30 18 60 38 T120 38"/><path d="M0 46 Q30 26 60 46 T120 46"/><path d="M0 54 Q30 36 60 54 T120 54"/><path d="M0 62 Q30 48 60 62 T120 62"/><path d="M0 70 Q30 62 60 70 T120 70"/><path d="M0 78 Q30 76 60 78 T120 78"/></g></svg></div>
+        <p class="vt">Op art: Bridget Riley</p><div class="g"></div><div class="g" style="width:70%"></div>
+        </div>
+      <div class="side" style="width:44%"><h5>Zebra stripes</h5>
+        <div class="tabs"><a class="on">Steps 5</a><a>Concepts</a></div>
+        <p class="lbl">← Path</p>
+        <div class="later"><b>Dazzle camouflage, 1917</b><small>museum.example</small><br><span class="go fx press s1">Continue from here</span></div>
+        <p class="lbl">Next step</p>
+        <div class="later nx"><b>Op art: Bridget Riley</b><small>After Dazzle camouflage, 1917</small></div>
+        <div class="exp fx rise s3"><p>…</p><div class="on">Export to Zotero…</div><div>Export to EndNote…</div><div>Export to Obsidian…</div><div>Export as Markdown document</div><div>Export as Word document (DOCX)</div><div>Export backup</div></div></div>
+      <span class="pin fx zoom s1" data-at=".go" data-side="l">1</span><span class="pin fx zoom s2" data-at=".side .nx" data-side="tl">2</span><span class="pin fx zoom s3" data-at=".exp" data-side="tl">3</span></div></div>
+        <div class="meta"><p class="count" data-i18n="count8"></p><button type="button" class="replay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5"/><path d="M4.4 1.9v2.9h2.9"/></svg><span data-i18n="replay"></span></button></div>
+        <h2 id="h8" data-i18n-html="h8"></h2>
+        <ol class="steps"><li class="s1"><b>1</b><span data-i18n-html="s8_1"></span></li><li class="s2"><b>2</b><span data-i18n-html="s8_2"></span></li><li class="s3"><b>3</b><span data-i18n-html="s8_3"></span></li></ol>
+      </div>
+    </section>
+    <section class="reel reel-close" aria-labelledby="hEnd">
+      <div class="close-text">
+        <div class="flock" aria-hidden="true"><span class="bug b1" style="left:300px;top:-34px;width:92px;rotate:-8deg"><img src="welcome/swallowtail-fly.png" alt=""></span><span class="bug b2" style="left:-74px;top:64px;width:44px;rotate:12deg"><img src="welcome/small-fly.png" alt=""></span><span class="bug b3" style="left:404px;top:128px;width:40px;rotate:-10deg"><img src="welcome/mini-moth.png" alt=""></span><span class="bug b4" style="left:-66px;top:444px;width:34px;rotate:16deg"><img src="welcome/small-fly.png" alt=""></span><span class="bug b5" style="left:520px;top:-4px;width:30px;rotate:8deg"><img src="welcome/mini-moth.png" alt=""></span><span class="bug b6" style="left:440px;top:300px;width:54px;rotate:-14deg"><img src="welcome/swallowtail-fly.png" alt=""></span></div>
+        <h2 id="hEnd" class="big" data-i18n-html="endH"></h2>
+        <p class="lead" data-i18n="endLead"></p>
+        <div class="actions"><button type="button" class="primary" id="open" data-i18n="open"></button><button type="button" class="ghost" id="again" data-i18n="again"></button></div>
+        <p class="note" id="note" role="status"></p>
+        <div class="more">
+          <p class="ey more-ey"><span data-i18n="moreEy"></span><span class="dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>
+          <h3 data-i18n-html="moreH"></h3>
+          <button type="button" class="link quiet motion-toggle" id="motion-toggle" aria-pressed="false" data-i18n="motionPause" hidden></button>
+          <p class="lead" data-i18n="moreP"></p>
+          <div class="actions" id="site-links"><a class="link" id="site-week" target="_blank" rel="noopener" data-i18n="moreWeek"></a></div>
+          <p class="soon" id="site-soon" data-i18n="moreSoon" hidden></p>
+        </div>
+      </div>
+      <div class="close-art"><svg class="plate" viewBox="130 40 580 570" role="img" data-i18n-label="plateLabel"><defs><clipPath id="disc"><circle cx="380" cy="196" r="138"/></clipPath><radialGradient id="glow"><stop offset="0" stop-color="#C9F0A0" stop-opacity=".55"/><stop offset="1" stop-color="#C9F0A0" stop-opacity="0"/></radialGradient><clipPath id="win0"><circle cx="300" cy="529" r="24"/></clipPath><clipPath id="win1"><circle cx="392" cy="493" r="24"/></clipPath><clipPath id="win2"><circle cx="346" cy="432" r="24"/></clipPath><clipPath id="win3"><circle cx="470" cy="421" r="24"/></clipPath></defs><g class="fx fade" style="--d:0.45s"><circle cx="380" cy="196" r="138" fill="#1C1533"/><g clip-path="url(#disc)" class="field" fill="#EDE8FF"><circle cx="294.8" cy="113.1" r="1.05" opacity="0.22" style="animation-delay:1.9s"/><circle cx="484.2" cy="157.2" r="0.50" opacity="0.27" style="animation-delay:1.9s"/><circle cx="382.2" cy="297.7" r="1.05" opacity="0.35" style="animation-delay:2.9s"/><circle cx="330.7" cy="228.1" r="0.80" opacity="0.30" style="animation-delay:3.2s"/><circle cx="449.8" cy="279.0" r="0.50" opacity="0.28" style="animation-delay:3.9s"/><circle cx="501.3" cy="200.1" r="0.50" opacity="0.72" style="animation-delay:1.2s"/><circle cx="478.4" cy="171.7" r="0.50" opacity="0.31" style="animation-delay:3.9s"/><circle cx="424.4" cy="324.1" r="0.80" opacity="0.38" style="animation-delay:1.4s"/><circle cx="406.5" cy="241.5" r="0.35" opacity="0.40" style="animation-delay:3.3s"/><circle cx="288.7" cy="141.1" r="0.60" opacity="0.24" style="animation-delay:1.4s"/><circle cx="340.3" cy="304.1" r="0.50" opacity="0.49" style="animation-delay:2.8s"/><circle cx="507.6" cy="243.8" r="0.35" opacity="0.77" style="animation-delay:1.4s"/><circle cx="295.7" cy="253.9" r="0.80" opacity="0.42" style="animation-delay:2.3s"/><circle cx="409.8" cy="197.7" r="0.50" opacity="0.57" style="animation-delay:3.8s"/><circle cx="430.2" cy="242.6" r="0.80" opacity="0.41" style="animation-delay:1.4s"/><circle cx="259.9" cy="177.2" r="0.35" opacity="0.55" style="animation-delay:3.1s"/><circle cx="329.6" cy="251.6" r="0.80" opacity="0.77" style="animation-delay:0.4s"/><circle cx="321.8" cy="286.8" r="0.50" opacity="0.40" style="animation-delay:3.7s"/><circle cx="305.9" cy="174.4" r="0.60" opacity="0.38" style="animation-delay:3.2s"/><circle cx="298.1" cy="112.2" r="0.60" opacity="0.80" style="animation-delay:0.6s"/><circle cx="510.8" cy="237.2" r="1.05" opacity="0.75" style="animation-delay:0.1s"/><circle cx="375.2" cy="115.2" r="0.60" opacity="0.47" style="animation-delay:1.7s"/><circle cx="504.1" cy="241.3" r="0.35" opacity="0.68" style="animation-delay:1.3s"/><circle cx="416.4" cy="327.8" r="1.05" opacity="0.77" style="animation-delay:2.5s"/><circle cx="390.7" cy="152.2" r="0.80" opacity="0.42" style="animation-delay:0.2s"/><circle cx="334.5" cy="220.8" r="1.05" opacity="0.71" style="animation-delay:3.9s"/><circle cx="287.7" cy="223.8" r="0.60" opacity="0.49" style="animation-delay:1.2s"/><circle cx="336.5" cy="226.0" r="0.80" opacity="0.69" style="animation-delay:2.1s"/><circle cx="437.3" cy="316.7" r="0.60" opacity="0.31" style="animation-delay:2.0s"/><circle cx="278.3" cy="186.3" r="1.05" opacity="0.42" style="animation-delay:3.1s"/><circle cx="397.9" cy="82.4" r="0.35" opacity="0.66" style="animation-delay:1.5s"/><circle cx="359.4" cy="125.8" r="0.80" opacity="0.36" style="animation-delay:3.9s"/><circle cx="351.4" cy="64.1" r="0.60" opacity="0.59" style="animation-delay:2.3s"/><circle cx="481.8" cy="203.4" r="0.60" opacity="0.40" style="animation-delay:1.1s"/><circle cx="356.4" cy="290.7" r="0.60" opacity="0.41" style="animation-delay:2.6s"/><circle cx="370.4" cy="70.8" r="0.60" opacity="0.75" style="animation-delay:0.7s"/><circle cx="442.0" cy="127.3" r="0.60" opacity="0.77" style="animation-delay:2.1s"/><circle cx="324.7" cy="185.7" r="0.60" opacity="0.76" style="animation-delay:1.9s"/><circle cx="337.9" cy="86.8" r="0.80" opacity="0.30" style="animation-delay:3.1s"/><circle cx="281.6" cy="141.3" r="0.80" opacity="0.38" style="animation-delay:2.2s"/><circle cx="428.2" cy="142.8" r="0.35" opacity="0.32" style="animation-delay:2.3s"/><circle cx="338.3" cy="154.8" r="0.50" opacity="0.58" style="animation-delay:0.2s"/><circle cx="315.4" cy="207.7" r="0.35" opacity="0.74" style="animation-delay:0.4s"/><circle cx="473.9" cy="176.8" r="1.05" opacity="0.22" style="animation-delay:1.9s"/><circle cx="301.2" cy="269.7" r="1.05" opacity="0.32" style="animation-delay:2.9s"/><circle cx="322.6" cy="254.1" r="0.60" opacity="0.71" style="animation-delay:3.5s"/><circle cx="341.7" cy="101.4" r="0.35" opacity="0.53" style="animation-delay:1.2s"/><circle cx="352.3" cy="290.8" r="1.05" opacity="0.38" style="animation-delay:1.4s"/><circle cx="440.8" cy="260.0" r="1.05" opacity="0.59" style="animation-delay:1.5s"/><circle cx="446.8" cy="279.0" r="1.05" opacity="0.49" style="animation-delay:0.8s"/><circle cx="407.9" cy="226.8" r="0.35" opacity="0.43" style="animation-delay:1.3s"/><circle cx="467.7" cy="145.2" r="0.60" opacity="0.58" style="animation-delay:3.6s"/><circle cx="315.6" cy="259.8" r="0.50" opacity="0.50" style="animation-delay:1.9s"/><circle cx="357.8" cy="113.4" r="0.50" opacity="0.56" style="animation-delay:1.0s"/><circle cx="476.5" cy="184.4" r="0.80" opacity="0.21" style="animation-delay:3.8s"/><circle cx="333.0" cy="320.5" r="0.50" opacity="0.49" style="animation-delay:0.5s"/><circle cx="313.7" cy="132.4" r="0.60" opacity="0.22" style="animation-delay:0.5s"/><circle cx="305.4" cy="255.9" r="1.05" opacity="0.36" style="animation-delay:3.7s"/><circle cx="393.6" cy="129.0" r="0.60" opacity="0.71" style="animation-delay:2.9s"/><circle cx="358.5" cy="290.4" r="0.80" opacity="0.51" style="animation-delay:3.5s"/><circle cx="475.5" cy="107.0" r="0.35" opacity="0.66" style="animation-delay:1.2s"/><circle cx="301.8" cy="179.3" r="0.60" opacity="0.64" style="animation-delay:0.1s"/><circle cx="313.2" cy="288.3" r="1.05" opacity="0.28" style="animation-delay:0.0s"/><circle cx="272.1" cy="158.5" r="0.35" opacity="0.73" style="animation-delay:2.2s"/><circle cx="501.2" cy="207.1" r="0.80" opacity="0.56" style="animation-delay:2.8s"/><circle cx="486.4" cy="163.8" r="0.80" opacity="0.49" style="animation-delay:2.7s"/><circle cx="355.2" cy="67.5" r="0.80" opacity="0.70" style="animation-delay:0.3s"/><circle cx="439.3" cy="97.5" r="0.80" opacity="0.55" style="animation-delay:2.6s"/><circle cx="304.2" cy="209.3" r="0.50" opacity="0.49" style="animation-delay:2.2s"/><circle cx="300.6" cy="197.2" r="0.50" opacity="0.46" style="animation-delay:2.2s"/><circle cx="492.7" cy="231.5" r="0.60" opacity="0.69" style="animation-delay:3.2s"/><circle cx="368.6" cy="177.1" r="0.80" opacity="0.79" style="animation-delay:4.0s"/><circle cx="370.8" cy="166.9" r="0.35" opacity="0.33" style="animation-delay:2.6s"/><circle cx="491.3" cy="161.6" r="0.50" opacity="0.80" style="animation-delay:2.8s"/><circle cx="325.4" cy="218.4" r="0.50" opacity="0.45" style="animation-delay:0.6s"/><circle cx="359.3" cy="176.0" r="0.35" opacity="0.60" style="animation-delay:3.0s"/><circle cx="360.5" cy="298.5" r="0.35" opacity="0.65" style="animation-delay:3.5s"/><circle cx="440.2" cy="263.8" r="0.60" opacity="0.61" style="animation-delay:2.0s"/><circle cx="312.4" cy="285.0" r="0.35" opacity="0.28" style="animation-delay:1.2s"/><circle cx="276.8" cy="148.5" r="0.60" opacity="0.75" style="animation-delay:2.2s"/><circle cx="328.6" cy="147.3" r="1.05" opacity="0.34" style="animation-delay:3.3s"/><circle cx="351.6" cy="329.3" r="0.50" opacity="0.72" style="animation-delay:1.8s"/><circle cx="341.7" cy="228.1" r="0.35" opacity="0.59" style="animation-delay:0.3s"/><circle cx="359.5" cy="159.7" r="0.35" opacity="0.50" style="animation-delay:1.8s"/><circle cx="307.7" cy="255.9" r="0.60" opacity="0.26" style="animation-delay:2.1s"/><circle cx="297.4" cy="173.6" r="0.50" opacity="0.77" style="animation-delay:1.7s"/><circle cx="412.9" cy="81.1" r="0.35" opacity="0.78" style="animation-delay:2.7s"/><circle cx="402.1" cy="149.4" r="1.05" opacity="0.43" style="animation-delay:3.3s"/><circle cx="347.1" cy="325.0" r="0.60" opacity="0.68" style="animation-delay:1.5s"/><circle cx="365.9" cy="114.6" r="0.60" opacity="0.68" style="animation-delay:1.7s"/><circle cx="439.1" cy="116.3" r="1.05" opacity="0.80" style="animation-delay:0.9s"/><circle cx="394.7" cy="227.5" r="0.35" opacity="0.22" style="animation-delay:0.8s"/><circle cx="506.2" cy="227.9" r="0.80" opacity="0.60" style="animation-delay:1.4s"/><circle cx="312.2" cy="229.5" r="1.05" opacity="0.75" style="animation-delay:1.3s"/><circle cx="321.3" cy="210.3" r="0.50" opacity="0.24" style="animation-delay:3.5s"/><circle cx="444.3" cy="126.6" r="1.05" opacity="0.35" style="animation-delay:1.1s"/><circle cx="419.0" cy="258.8" r="0.50" opacity="0.22" style="animation-delay:3.6s"/><circle cx="313.2" cy="295.3" r="0.60" opacity="0.76" style="animation-delay:2.8s"/><circle cx="336.3" cy="111.9" r="0.50" opacity="0.27" style="animation-delay:2.7s"/><circle cx="351.1" cy="305.6" r="0.50" opacity="0.22" style="animation-delay:2.9s"/><circle cx="280.3" cy="145.4" r="1.05" opacity="0.44" style="animation-delay:3.9s"/><circle cx="329.3" cy="254.0" r="0.80" opacity="0.42" style="animation-delay:0.3s"/><circle cx="474.3" cy="192.2" r="0.50" opacity="0.31" style="animation-delay:0.8s"/><circle cx="483.6" cy="225.3" r="0.60" opacity="0.20" style="animation-delay:0.2s"/><circle cx="396.1" cy="109.1" r="0.35" opacity="0.22" style="animation-delay:3.3s"/><circle cx="434.1" cy="107.5" r="0.35" opacity="0.63" style="animation-delay:0.9s"/><circle cx="393.7" cy="156.5" r="0.80" opacity="0.23" style="animation-delay:1.0s"/><circle cx="462.7" cy="223.1" r="0.35" opacity="0.23" style="animation-delay:3.3s"/><circle cx="275.9" cy="232.8" r="0.35" opacity="0.77" style="animation-delay:0.8s"/><circle cx="343.1" cy="91.9" r="0.50" opacity="0.52" style="animation-delay:0.3s"/><circle cx="362.3" cy="237.7" r="1.05" opacity="0.79" style="animation-delay:0.6s"/><circle cx="484.9" cy="249.8" r="1.05" opacity="0.21" style="animation-delay:2.2s"/><circle cx="276.1" cy="204.8" r="0.80" opacity="0.51" style="animation-delay:0.5s"/><circle cx="499.6" cy="205.3" r="0.80" opacity="0.73" style="animation-delay:4.0s"/><circle cx="331.6" cy="178.8" r="0.80" opacity="0.25" style="animation-delay:3.1s"/><circle cx="412.6" cy="126.0" r="0.50" opacity="0.52" style="animation-delay:1.9s"/><circle cx="339.8" cy="79.4" r="1.05" opacity="0.60" style="animation-delay:1.1s"/><circle cx="311.2" cy="199.2" r="0.50" opacity="0.68" style="animation-delay:3.5s"/><circle cx="407.8" cy="171.6" r="0.60" opacity="0.43" style="animation-delay:3.1s"/><circle cx="453.8" cy="196.0" r="0.50" opacity="0.54" style="animation-delay:1.8s"/></g><circle cx="380" cy="196" r="110" fill="none" stroke="#fff" stroke-width=".5" opacity=".18"/><circle cx="380" cy="196" r="68" fill="none" stroke="#fff" stroke-width=".5" opacity=".18"/><line x1="242" y1="196" x2="518" y2="196" stroke="#fff" stroke-width=".5" opacity=".18"/><circle class="rim" cx="380" cy="196" r="144" fill="none" stroke-width="1"/></g><path class="sky-line fx draw" style="--d:1.15s" pathLength="1" d="M300 138 L392 176 L346 240 L470 252"/><g class="fx fade" style="--d:0.75s"><circle cx="300" cy="138" r="13" fill="url(#glow)"/><circle cx="300" cy="138" r="2.3" fill="#fff"/></g><g class="fx fade" style="--d:0.87s"><circle cx="392" cy="176" r="13" fill="url(#glow)"/><circle cx="392" cy="176" r="2.3" fill="#fff"/></g><g class="fx fade" style="--d:0.99s"><circle cx="346" cy="240" r="13" fill="url(#glow)"/><circle cx="346" cy="240" r="2.3" fill="#fff"/></g><g class="fx fade" style="--d:1.11s"><circle cx="470" cy="252" r="13" fill="url(#glow)"/><circle cx="470" cy="252" r="3" fill="#fff"/></g><line class="horizon fx fade" style="--d:1.60s" x1="150" y1="372" x2="610" y2="372"/><line class="plumb fx drop" style="--d:1.75s" x1="300" y1="143" x2="300" y2="525"/><line class="plumb fx drop" style="--d:1.83s" x1="392" y1="181" x2="392" y2="467"/><line class="plumb fx drop" style="--d:1.91s" x1="346" y1="245" x2="346" y2="406"/><line class="plumb fx drop" style="--d:1.99s" x1="470" y1="257" x2="470" y2="395"/><path class="ground-line fx draw" style="--d:2.30s" pathLength="1" d="M300 529 L392 493 L346 432 L470 421"/><circle class="start fx zoom" style="--d:2.20s" cx="300" cy="529" r="4"/><g class="win fx zoom" style="--d:2.57s"><g clip-path="url(#win1)"><image href="welcome/map-1.jpg" x="368" y="469" width="48" height="48"/></g><circle class="win-rim" cx="392" cy="493" r="24"/><circle cx="392" cy="493" r="3" fill="#C9F0A0" stroke="#1C1533" stroke-width="1.1"/></g><g class="fx rise" style="--d:2.87s"><text class="ev-kind" x="422" y="483" data-i18n="ev1a"></text><text class="ev-name" x="422" y="498" data-i18n="ev1b"></text></g><g class="win fx zoom" style="--d:2.69s"><g clip-path="url(#win2)"><image href="welcome/map-2.jpg" x="322" y="408" width="48" height="48"/></g><circle class="win-rim" cx="346" cy="432" r="24"/><circle cx="346" cy="432" r="3" fill="#C9F0A0" stroke="#1C1533" stroke-width="1.1"/></g><g class="fx rise" style="--d:2.99s"><text class="ev-kind" x="196" y="432" data-i18n="ev2a"></text><text class="ev-name" x="196" y="447" data-i18n="ev2b"></text></g><g class="win fx zoom" style="--d:2.81s"><g clip-path="url(#win3)"><image href="welcome/map-3.jpg" x="446" y="397" width="48" height="48"/></g><circle class="win-rim" cx="470" cy="421" r="24"/><circle cx="470" cy="421" r="3" fill="#C9F0A0" stroke="#1C1533" stroke-width="1.1"/></g><g class="fx rise" style="--d:3.11s"><text class="ev-kind" x="500" y="419" data-i18n="ev3a"></text><text class="ev-name" x="500" y="434" data-i18n="ev3b"></text></g><text class="plate-cap fx fade" style="--d:1.40s" x="534" y="88" data-i18n="capSky"></text><text class="plate-cap fx fade" style="--d:3.10s" x="610" y="362" text-anchor="end" data-i18n="capGround"></text></svg></div>
+    </section>
+</main>
+<nav class="rail" aria-label="Tour">
+  <span class="rail-n" id="rail-now">1</span>
+  <ol class="ticks" id="ticks"></ol>
+  <span class="rail-n">8</span>
+</nav>
+</body>
+</html>

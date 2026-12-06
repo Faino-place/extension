@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faino 隐私政策 · Privacy Policy</title>
+<meta name="theme-color" content="#55389E">
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="site-assets/site.css">
+</head>
+<body>
+<div class="wrap"><header class="topnav"><a class="logo" href="https://www.faino.place/extension/guide/"><img src="site-assets/logo.svg" alt="Faino"></a>
+<nav><a href="https://www.faino.place/extension/guide/">使用指南 · Guide</a><a href="privacy.html">隐私 · Privacy</a></nav></header></div>
+<main class="doc">
+<div class="lang-switch"><a href="#zh">中文</a><a href="#en">English</a></div>
+<section id="zh" lang="zh-CN">
+<h1>Faino 隐私政策</h1>
+<p class="meta">适用于 Faino Chrome 插件 · 生效日期：2026 年 11 月 19 日</p>
+
+<h2>概要</h2>
+<p>Faino 帮你记下阅读时从一个来源走到下一个来源的路径，以及为什么。你记下的资料只保存在你这台设备的浏览器里。Faino 没有账号。只有你主动发送的反馈会存到 Faino 自己的数据库；我们不收集、不出售、不分享你的阅读资料，也不用它投放广告或做用户画像。</p>
+
+<h2>Faino 在你的设备上保存什么</h2>
+<p>只有你主动“记下”或设置时，才会保存以下内容：</p>
+<ul>
+<li>你记下的页面：网址、标题，以及识别到的作者、年份、DOI 等资料信息；</li>
+<li>你选中的引文、你写的理由和概念、探索的名称和问题；</li>
+<li>你选择截取的画面区域、在本机识别出的文字，以及视频字幕片段和时间点；</li>
+<li>界面语言、页面标识的位置等设置，以及正在填写的草稿等临时状态。</li>
+</ul>
+<p>这些资料保存在浏览器的扩展存储（chrome.storage）和 IndexedDB 中，只供 Faino 在你的设备上显示路径、从中断处继续和导出。导出文件由你自己保存和处理。</p>
+
+<h2>资料什么时候会离开你的设备</h2>
+<!-- privacy-rows zh -->
+<table>
+<tr><th>情形</th><th>发送的内容</th><th>接收方</th></tr>
+<tr><td>你发送反馈</td><td>你写的反馈、你选填的邮箱、界面语言和插件版本。不包含你的阅读资料或正在看的网页地址</td><td>Faino 自己的数据库（Supabase，服务器在伦敦）。只能写入，只有 Faino 开发者能读</td></tr>
+<tr><td>“论文信息”处于打开状态，且你已允许查询 DOI。查询会自动进行，不需要点按钮</td><td>发给 Crossref：论文标题、最多三位作者和年份。发给 DataCite：arXiv 论文发送 arXiv 编号；其他论文在 Crossref 没有结果时，发送标题和第一作者的姓</td><td>Crossref（api.crossref.org）和 DataCite（api.datacite.org）的公开查询服务</td></tr>
+<tr><td>你记下网页或 PDF，或让 Faino 读取它</td><td>如果是 PDF，Faino 会从原地址再下载一次这个文件，并带上你在该网站的 cookie，和浏览器打开它时一样。如果 Chrome 的阅读器没有表明该地址是不是 PDF，Faino 会先向同一地址发送一个 HEAD 请求来确认</td><td>该网页或 PDF 所在的网站</td></tr>
+<tr><td>你记下 arXiv 上的 PDF</td><td>不带 cookie 地请求这篇论文的摘要页（arxiv.org/abs/&lt;编号&gt;），用来读取作者列表</td><td>arXiv（arxiv.org）</td></tr>
+<tr><td>Faino 读取画面文字：你要求时，或草稿在主要是图片的页面上打开时</td><td>不发送任何内容。识别模型随插件一起安装，识别在本机完成。你的图片和文字不会发送</td><td>无</td></tr>
+</table>
+<!-- /privacy-rows -->
+<p>和任何网络请求一样，上述服务会看到你的 IP 地址等常规请求信息。它们按各自的隐私政策处理这些信息。除此之外，Faino 不包含统计、追踪或广告代码，不向任何其他方发送资料。</p>
+
+<h2>网站访问权限</h2>
+<p>读取网页内容的权限是可选的：Faino 只在你允许后读取你正在看的页面，用来预览页面信息、截取你选中的文字或画面。你可以随时在 Chrome 的扩展程序设置中收回。读取到的内容只保存在本机。读取画面文字（OCR）完全在本机进行，识别模型随插件安装，不会下载。</p>
+
+<h2>保留与删除</h2>
+<ul>
+<li>本机资料会一直保留，直到你在 Faino 里删除某一步或某次探索、清空资料，或卸载插件。卸载会删除这些资料，卸载前请导出备份。</li>
+<li>你发送的反馈保存在 Faino 的数据库里，只用于回复和改进产品。如需删除，请写信到下方邮箱。</li>
+</ul>
+
+<h2>儿童</h2>
+<p>Faino 不面向 13 岁以下的儿童，也不会有意收集儿童的个人信息。</p>
+
+<h2>Chrome 应用商店用户数据政策</h2>
+<p>Faino 对从 Chrome API 获取的信息的使用，遵守 Chrome 应用商店用户数据政策，包括其中的“有限使用”要求。</p>
+
+<h2>政策变更与联系方式</h2>
+<p>如果本政策有变化，我们会更新本页和生效日期；涉及资料用途的重大变化，会在插件中提示。有任何问题，请写信到 <a href="mailto:hello@faino.place">hello@faino.place</a>。</p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Faino Privacy Policy</h1>
+<p class="meta">Applies to the Faino Chrome extension · Effective date: 19 November 2026</p>
+
+<h2>Summary</h2>
+<p>Faino helps you remember how one source led to the next while you read, and why. What you add stays in your browser on your own device. Faino has no accounts. Only feedback you choose to send is stored in Faino’s own database. We do not collect, sell or share your reading data, and we do not use it for advertising or profiling.</p>
+
+<h2>What Faino stores on your device</h2>
+<p>Faino stores the following only when you add a step or change a setting:</p>
+<ul>
+<li>pages you add: address, title, and detected details such as author, year and DOI;</li>
+<li>quotes you select, the reasons and concepts you write, and the names and questions of your wanders;</li>
+<li>screen areas you choose to capture, text recognised from them on your device, and video caption segments with their timestamps;</li>
+<li>settings such as interface language and the position of the page marker, and temporary state such as an unfinished draft.</li>
+</ul>
+<p>This data is kept in the extension's browser storage (chrome.storage) and IndexedDB, and is used only to show your path, let you continue where you left off, and export it. Exported files are saved and handled by you.</p>
+
+<h2>When data leaves your device</h2>
+<!-- privacy-rows en -->
+<table>
+<tr><th>When</th><th>What is sent</th><th>To whom</th></tr>
+<tr><td>You send feedback</td><td>Your message, your optional email address, interface language and extension version. Never your reading data or the address of the page you are reading</td><td>Faino’s own database (Supabase, servers in London). It can only be written to; only the Faino developer can read it</td></tr>
+<tr><td>“Paper details” is open, after you allow DOI lookups. The lookup runs automatically; you do not need to press a button</td><td>To Crossref: the paper’s title, up to three authors and the year. To DataCite: the arXiv identifier, for an arXiv paper; otherwise, if Crossref finds nothing, the title and the first author’s family name</td><td>The public lookup services of Crossref (api.crossref.org) and DataCite (api.datacite.org)</td></tr>
+<tr><td>You add a page or PDF, or ask Faino to read one</td><td>For a PDF, Faino downloads the file again from its own address, with your cookies for that site, as the browser does when you open it. When Chrome’s viewer does not say whether the address is a PDF, Faino first sends a HEAD request to the same address to check</td><td>The site of that page or PDF</td></tr>
+<tr><td>You add an arXiv PDF</td><td>A request, without cookies, for the paper’s abstract page (arxiv.org/abs/&lt;identifier&gt;), to read the author list</td><td>arXiv (arxiv.org)</td></tr>
+<tr><td>Faino reads text from the screen: when you ask, or when a draft opens on a page that is mostly pictures</td><td>Nothing. The recognition model ships with the extension, and recognition runs on your device. Your images and text are not sent</td><td>No one</td></tr>
+</table>
+<!-- /privacy-rows -->
+<p>As with any network request, these services see routine request information such as your IP address, and handle it under their own privacy policies. Faino contains no analytics, tracking or advertising code and sends data to no one else.</p>
+
+<h2>Site access</h2>
+<p>Access to page content is optional. Faino reads the page you are on only after you allow it, to preview its details and capture the text or area you choose. You can remove this access at any time in Chrome's extension settings. What is read stays on your device. Reading text from the screen (OCR) runs entirely on your device; the recognition model is installed with the extension and is never downloaded.</p>
+
+<h2>Retention and deletion</h2>
+<ul>
+<li>Data on your device stays until you delete a step or a wander in Faino, clear your data, or uninstall the extension. Uninstalling deletes it, so export a backup first.</li>
+<li>Feedback you send is kept in Faino’s database, only to reply and to improve the product. To have yours deleted, write to the address below.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Faino is not directed to children under 13 and does not knowingly collect their personal information.</p>
+
+<h2>Chrome Web Store User Data Policy</h2>
+<p>The use of information received from Chrome APIs adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, we will update this page and its effective date, and point out material changes to how data is used inside the extension. For any questions, write to <a href="mailto:hello@faino.place">hello@faino.place</a>.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>Faino™ © 2026 Faino. All rights reserved.</span><nav><a href="mailto:hello@faino.place">hello@faino.place</a></nav></div></footer>
+</body>
+</html>

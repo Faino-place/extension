@@ -1,0 +1,41 @@
+diff --git a/cmake/onnxruntime_webassembly.cmake b/cmake/onnxruntime_webassembly.cmake
+index fa93113..9815722 100644
+--- a/cmake/onnxruntime_webassembly.cmake
++++ b/cmake/onnxruntime_webassembly.cmake
+@@ -318,7 +318,10 @@ else()
+       "SHELL:-s ASSERTIONS=0"
+       "SHELL:-s SAFE_HEAP=0"
+       "SHELL:-s STACK_OVERFLOW_CHECK=0"
+-      --closure 1
++      # Faino: readable loader. No Closure, no JS minification.
++      "SHELL:--minify 0"
++      # -lexports.js is Emscripten's supported switch that turns off wasm import/export name minification.
++      -lexports.js
+     )
+   endif()
+ 
+diff --git a/js/web/script/build.ts b/js/web/script/build.ts
+index 620fddd..4e52c7c 100644
+--- a/js/web/script/build.ts
++++ b/js/web/script/build.ts
+@@ -580,6 +580,20 @@ async function main() {
+     });
+   };
+ 
++  if ((BUNDLE_MODE as string) === 'faino') {
++    // Faino: only ort.wasm.mjs, same options as the prod task.
++    await buildOrt({
++      outputName: 'ort.wasm',
++      format: 'esm',
++      define: {
++        ...DEFAULT_DEFINE,
++        'BUILD_DEFS.DISABLE_JSEP': 'true',
++        'BUILD_DEFS.DISABLE_WEBNN': 'true',
++        'BUILD_DEFS.DISABLE_WEBGL': 'true',
++      },
++    });
++  }
++
+   if (BUNDLE_MODE === 'node' || BUNDLE_MODE === 'prod') {
+     // ort.node.min.js
+     await buildOrt({

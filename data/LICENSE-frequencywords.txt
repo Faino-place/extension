@@ -1,0 +1,7 @@
+en-common.txt: the 5,000 most frequent lowercase English words, in order of frequency, taken from
+FrequencyWords by Hermit Dave (content/2018/en/en_50k.txt, built from OpenSubtitles 2018).
+https://github.com/hermitdave/FrequencyWords
+
+The word list (content) is licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+This file is a derived subset and is shared under the same licence. Wend's code is not part of this licence.

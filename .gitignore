@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+
+# Large vendor files: download them with tools/fetch-vendor-binaries.py (see README.md).
+/vendor/onnxruntime/ort-wasm-simd-threaded.wasm
+/vendor/opencv/opencv_js.wasm
+/vendor/paddleocr/models/*.tar

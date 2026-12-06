@@ -1,0 +1,99 @@
+/* Path map. Each step is a light frame with a dot on its edge: violet when saved, lime with a ring for the step you are on.
+   Lines are the path, in violet; the concepts that led on sit on the line in a quiet tint. */
+.trail-graph{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--paper,#f7f8f7);color:var(--ink,#1c201f);font:12px/1.3 var(--sans,system-ui,sans-serif);--graph-edge:color-mix(in srgb,var(--accent,#55389e) 70%,var(--paper,#f7f8f7));--graph-concept:var(--tint,#f0f2f0)}
+@supports not (color:color-mix(in srgb,red,blue)){.trail-graph{--graph-edge:#8a77c4}}
+.trail-graph [hidden]{display:none!important}
+
+.trail-graph-header{height:38px;min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px 0 14px;background:var(--paper,#f7f8f7)}
+/* Map controls recede until the map is in use. */
+.trail-graph-tools{opacity:0;transition:opacity .15s ease-out}
+.trail-graph:hover .trail-graph-tools,.trail-graph:focus-within .trail-graph-tools{opacity:1}
+.trail-graph-heading{display:flex;align-items:baseline;min-width:0;gap:8px;font-size:13px;font-weight:600;white-space:nowrap}
+.trail-graph-count{font-size:12px;font-weight:400;color:var(--muted,#5f6461)}
+.trail-graph-tools{display:flex;align-items:center;gap:2px;flex:none}
+.trail-graph .trail-graph-control{font:500 14px/1 var(--sans,system-ui,sans-serif);min-width:26px;min-height:26px;height:26px;padding:4px 7px;border:1px solid transparent;border-radius:6px;color:var(--muted,#5f6461);background:transparent;cursor:pointer}
+.trail-graph .trail-graph-control:hover{color:var(--ink,#1c201f);background:var(--accent-wash,#efebf8)}
+.trail-graph .trail-graph-control:disabled{opacity:.35;cursor:default}
+.trail-graph .trail-graph-control[data-graph-action="fit"]{font-size:12px}
+.trail-graph .trail-graph-control:focus-visible{outline:2px solid var(--accent,#55389e);outline-offset:0}
+
+.trail-graph-frame{position:relative;flex:1;min-height:0;overflow:hidden}
+.trail-graph-canvas{display:block;width:100%;height:100%;overflow:hidden;touch-action:none;cursor:grab;outline:none;user-select:none}
+.trail-graph-canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent,#55389e)}
+.trail-graph.is-panning .trail-graph-canvas{cursor:grabbing}
+.trail-graph-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px 24px 34px;color:var(--muted,#5f6461);font-size:13px;text-align:center}
+.trail-graph-legend{display:none!important;position:absolute;left:0;right:0;bottom:0;height:30px;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:12px;color:var(--muted,#5f6461);pointer-events:none;background:linear-gradient(transparent,var(--paper,#f7f8f7) 45%)}
+.trail-graph-legend-document,.trail-graph-legend-concept{display:inline-flex;align-items:center;gap:6px}
+.trail-graph-legend-document:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent,#55389e)}
+.trail-graph-legend-concept:before{content:"";width:12px;height:8px;border-radius:3px;background:var(--graph-concept);box-shadow:inset 0 0 0 1px var(--line,#e1e3e0)}
+.trail-graph-hint{display:none}
+
+/* Edges */
+.trail-graph-edge{fill:none;pointer-events:stroke}
+.trail-graph-parent-edge,.trail-graph-through-edge{stroke:var(--graph-edge);stroke-width:1.25;marker-end:none}
+.trail-graph-arrow{fill:var(--graph-edge)}
+.trail-graph-concept-edge{stroke:var(--muted,#5f6461);stroke-width:1;stroke-dasharray:2 3;opacity:.3;pointer-events:none}
+.trail-graph.is-highlighting .trail-graph-edge:not(.is-linked){opacity:.15}
+.trail-graph.is-highlighting .trail-graph-edge.is-linked{opacity:1;stroke-width:1.75;stroke:var(--accent,#55389e)}
+
+/* Steps */
+.trail-graph-document,.trail-graph-concept,.trail-graph-trigger,.trail-graph-transition-toggle{cursor:pointer;outline:none}
+.trail-graph-document-shape{fill:transparent;stroke:none}
+.trail-graph-step-dot{fill:var(--accent,#55389e);stroke:var(--paper,#f7f8f7);stroke-width:2.5}
+.trail-graph-document-label{font-size:11px;font-weight:500;fill:var(--ink,#1c201f);pointer-events:none}
+.trail-graph-document-title{font:500 12px var(--serif,Georgia,serif);fill:var(--ink,#1c201f);pointer-events:none}
+.trail-graph-document-citation{font-size:11px;font-weight:500;fill:var(--muted,#5f6461);pointer-events:none}
+.trail-graph-document.is-selected .trail-graph-document-shape{fill:var(--current-wash,#f2f9ea)}
+.trail-graph-document.is-selected .trail-graph-step-dot{fill:var(--mark,#c9f0a0);stroke:var(--mark-ring,#3a2470);stroke-width:2}
+.trail-graph-document.is-selected .trail-graph-document-title{fill:var(--current,#3a2470)}
+.trail-graph-document:hover:not(.is-selected) .trail-graph-document-shape{fill:var(--tint,#f0f2f0)}
+.trail-graph-document:focus-visible .trail-graph-document-shape{stroke:var(--accent,#55389e)}
+.trail-graph-document:focus-visible .trail-graph-document-shape{stroke-width:2}
+.trail-graph.is-highlighting .trail-graph-document.is-linked:not(.is-selected) .trail-graph-document-shape{fill:var(--tint,#f0f2f0)}
+
+/* Concepts and reasons that led on */
+.trail-graph-concept-shape{fill:var(--graph-concept);stroke:var(--line,#e1e3e0);stroke-width:1}
+.trail-graph-concept-core{fill:var(--muted,#5f6461);opacity:.6}
+.trail-graph-concept-label{font-size:11px;font-weight:500;fill:var(--ink,#1c201f);pointer-events:none}
+.trail-graph-hit-area{fill:transparent;stroke:none}
+.trail-graph-concept-hit-area{fill:transparent;stroke:transparent;stroke-width:.75}
+.trail-graph-concept:hover .trail-graph-concept-hit-area,.trail-graph-concept:focus-visible .trail-graph-concept-hit-area,.trail-graph-concept.is-selected .trail-graph-concept-hit-area{fill:var(--surface,#fff);stroke:var(--accent,#55389e)}
+.trail-graph-concept:focus-visible .trail-graph-concept-hit-area{stroke-dasharray:3 2}
+.trail-graph-trigger-shape{fill:transparent;stroke:none}
+.trail-graph-trigger.has-concepts .trail-graph-trigger-shape{fill:transparent}
+/* Labels on the line: a paper-coloured halo parts the line around the words. */
+.trail-graph-trigger-concept-label,.trail-graph-trigger-reason,.trail-graph-trigger-more{paint-order:stroke;stroke:var(--paper,#f7f8f7);stroke-width:5px;stroke-linejoin:round}
+.trail-graph-concept-core{display:none}
+.trail-graph-trigger:hover .trail-graph-trigger-concept-label,.trail-graph-trigger:hover .trail-graph-trigger-reason{fill:var(--ink,#1c201f)}
+.trail-graph-trigger:focus-visible .trail-graph-trigger-shape{stroke:var(--accent,#55389e);stroke-width:1.2}
+.trail-graph-trigger:focus-visible .trail-graph-trigger-shape{stroke-dasharray:3 2}
+.trail-graph-trigger-concept-label{font-size:11px;font-weight:500;fill:var(--muted,#5f6461);pointer-events:none}
+.trail-graph-trigger-reason{font-size:11px;font-weight:500;fill:var(--muted,#5f6461);pointer-events:none}
+.trail-graph-trigger-more{font-size:11px;fill:var(--muted,#5f6461);pointer-events:none}
+.trail-graph-transition-toggle{opacity:0;transition:opacity .15s ease-out}
+.trail-graph-frame:hover .trail-graph-transition-toggle,.trail-graph-transition-toggle:focus-visible{opacity:1}
+.trail-graph-transition-toggle rect{fill:var(--surface,#fff);stroke:var(--line-strong,#c9ccc8);stroke-width:.75}
+.trail-graph-transition-toggle text{fill:var(--accent,#55389e);font-size:11px;font-weight:600;pointer-events:none}
+.trail-graph-transition-toggle:hover rect,.trail-graph-transition-toggle:focus-visible rect{stroke:var(--accent,#55389e);stroke-width:1.25}
+.trail-graph-transition-toggle:focus-visible rect{stroke-dasharray:3 2}
+
+@media(prefers-reduced-motion:reduce){.trail-graph-tools,.trail-graph-transition-toggle{transition:none}}
+@media(hover:none){.trail-graph-tools,.trail-graph-transition-toggle{opacity:1}}
+@media(max-width:345px){.trail-graph-heading{gap:5px}.trail-graph-header{padding:0 6px 0 11px}.trail-graph-legend{gap:10px;padding:0 11px}}
+
+/* A step just added fades in, its frame briefly in the accent colour, and its line draws in. Off for reduced motion. */
+@keyframes trail-graph-step-in{from{opacity:0}to{opacity:1}}
+@keyframes trail-graph-step-mark{0%{stroke:var(--current,#3a2470);stroke-width:2}100%{stroke:transparent;stroke-width:1}}
+@keyframes trail-graph-line-in{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.trail-graph-document.is-entering{animation:trail-graph-step-in .45s ease-out .2s both}
+.trail-graph-document.is-entering .trail-graph-document-shape{animation:trail-graph-step-mark 1.1s ease-out .2s both}
+.trail-graph-edge.is-entering{stroke-dasharray:1;animation:trail-graph-line-in .5s ease-out both}
+@media (prefers-reduced-motion:reduce){.trail-graph-document.is-entering,.trail-graph-document.is-entering .trail-graph-document-shape,.trail-graph-edge.is-entering{animation:none}}
+
+/* B2 (m46): the map sits on a faint grid; its heading is a small mono label. */
+.trail-graph-frame{background-image:linear-gradient(color-mix(in srgb,var(--ink,#1c1533) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink,#1c1533) 4%,transparent) 1px,transparent 1px);background-size:16px 16px}
+.trail-graph-header{border-top:0}
+.trail-graph-heading{color:var(--muted,#5f6461);font-size:11px;letter-spacing:.14em}
+.trail-graph-count{font:inherit;color:inherit}
+.trail-graph .trail-graph-control{border-radius:3px}
+.trail-graph-concept-label{font:italic 400 12px var(--serif,Georgia,serif);fill:var(--muted,#5f6461)}

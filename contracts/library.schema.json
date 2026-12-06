@@ -1,0 +1,2294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wend:local:2.0:library",
+  "$comment": "Structure only. contract.js enforces references, ownership, normalized identity, match evidence, dependency cycles and receipt semantics. Store validates content/Blob byte hashes and atomic state transitions.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "generation": {
+      "$ref": "#/$defs/id"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "contractVersion": {
+      "const": "wend-local/2.0"
+    },
+    "revision": {
+      "$ref": "#/$defs/revision"
+    },
+    "localActorId": {
+      "$ref": "#/$defs/id"
+    },
+    "deviceId": {
+      "$ref": "#/$defs/id"
+    },
+    "visibility": {
+      "const": "local_private"
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      },
+      "maxItems": 200
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      },
+      "maxItems": 40000
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      },
+      "maxItems": 80000
+    },
+    "captures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capture"
+      },
+      "maxItems": 80000
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/anchor"
+      },
+      "maxItems": 120000
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "maxItems": 30000
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      },
+      "maxItems": 120000
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/topic"
+      },
+      "maxItems": 10000
+    },
+    "commits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/commit"
+      },
+      "maxItems": 200000
+    }
+  },
+  "required": [
+    "id",
+    "generation",
+    "schemaVersion",
+    "contractVersion",
+    "revision",
+    "localActorId",
+    "deviceId",
+    "visibility",
+    "projects",
+    "resources",
+    "sources",
+    "captures",
+    "anchors",
+    "entries",
+    "relations",
+    "topics",
+    "commits"
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T.*(?:Z|[+-]\\d{2}:\\d{2})$"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "maxLength": 8192,
+      "pattern": "^https?://"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "goal": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "question": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        }
+      },
+      "required": [
+        "goal",
+        "question"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "enum": [
+            "metadata",
+            "text",
+            "image",
+            "audio",
+            "video",
+            "structured_data"
+          ]
+        },
+        "extent": {
+          "enum": [
+            "selection",
+            "partial",
+            "full",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "extent"
+      ]
+    },
+    "origin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "user"
+            },
+            "actorId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "actorId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "capture"
+            },
+            "captureId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "captureId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "lookup"
+            },
+            "service": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "observedAt": {
+              "$ref": "#/$defs/time"
+            },
+            "method": {
+              "$ref": "#/$defs/method"
+            },
+            "recordId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1000
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "service",
+            "query",
+            "observedAt",
+            "method",
+            "recordId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "legacy_import"
+            },
+            "originalField": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "kind",
+            "originalField"
+          ]
+        }
+      ]
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordOrigin": {
+          "enum": [
+            "user_confirmed",
+            "legacy_import"
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context": {
+          "$ref": "#/$defs/context"
+        }
+      },
+      "required": [
+        "id",
+        "libraryId",
+        "revision",
+        "createdAt",
+        "recordOrigin",
+        "name",
+        "context"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "createdAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selectedId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "origin": {
+                    "$ref": "#/$defs/origin"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value",
+                  "origin"
+                ]
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "selectedId",
+            "values"
+          ]
+        },
+        "authors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selectedId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "value": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 200
+                    },
+                    "maxItems": 200,
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "origin": {
+                    "$ref": "#/$defs/origin"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value",
+                  "origin"
+                ]
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "selectedId",
+            "values"
+          ]
+        },
+        "year": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selectedId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "value": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}$"
+                  },
+                  "origin": {
+                    "$ref": "#/$defs/origin"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value",
+                  "origin"
+                ]
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "selectedId",
+            "values"
+          ]
+        },
+        "doi": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selectedId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "pattern": "^10\\.\\d+(?:\\.\\d+)*/\\S+$"
+                  },
+                  "origin": {
+                    "$ref": "#/$defs/origin"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value",
+                  "origin"
+                ]
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "selectedId",
+            "values"
+          ]
+        },
+        "citationLabel": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selectedId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "origin": {
+                    "$ref": "#/$defs/origin"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value",
+                  "origin"
+                ]
+              },
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "selectedId",
+            "values"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "authors",
+        "year",
+        "doi",
+        "citationLabel"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        },
+        "basedOnCaptureIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverage"
+          },
+          "maxItems": 6
+        }
+      },
+      "required": [
+        "text",
+        "origin",
+        "basedOnCaptureIds",
+        "coverage"
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordOrigin": {
+          "enum": [
+            "user_confirmed",
+            "legacy_import"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "unknown",
+            "webpage",
+            "article",
+            "document",
+            "image",
+            "audio",
+            "video",
+            "other"
+          ]
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/summary"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "libraryId",
+        "revision",
+        "createdAt",
+        "recordOrigin",
+        "kind",
+        "metadata",
+        "summary"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "createdAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordOrigin": {
+          "enum": [
+            "user_confirmed",
+            "legacy_import"
+          ]
+        },
+        "resourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "format": {
+          "enum": [
+            "unknown",
+            "html",
+            "pdf",
+            "image",
+            "audio",
+            "video",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "libraryId",
+        "revision",
+        "createdAt",
+        "recordOrigin",
+        "resourceId",
+        "url",
+        "format"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "createdAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "region": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ]
+    },
+    "imageCropBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "blobId": {
+              "$ref": "#/$defs/id"
+            },
+            "hash": {
+              "$ref": "#/$defs/hash"
+            },
+            "mediaType": {
+              "const": "image/png"
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "byteSize": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20971520
+            }
+          },
+          "required": [
+            "blobId",
+            "hash",
+            "mediaType",
+            "width",
+            "height",
+            "byteSize"
+          ]
+        },
+        "screenshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "devicePixelRatio": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 16
+            },
+            "url": {
+              "$ref": "#/$defs/url"
+            },
+            "capturedAt": {
+              "$ref": "#/$defs/time"
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "devicePixelRatio",
+            "url",
+            "capturedAt"
+          ]
+        },
+        "selection": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ]
+        }
+      },
+      "required": [
+        "image",
+        "screenshot",
+        "selection"
+      ]
+    },
+    "ocrResultBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "modelId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000000
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 2000000
+              },
+              "region": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/region"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "text",
+              "region"
+            ]
+          },
+          "maxItems": 100000
+        }
+      },
+      "required": [
+        "language",
+        "modelId",
+        "text",
+        "lines"
+      ]
+    },
+    "captionTrackBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trackId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trackKind": {
+          "enum": [
+            "manual",
+            "generated",
+            "unknown"
+          ]
+        },
+        "htmlKind": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "startSeconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "endSeconds": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60000
+              }
+            },
+            "required": [
+              "startSeconds",
+              "endSeconds",
+              "text"
+            ]
+          },
+          "maxItems": 100000,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "language",
+        "trackId",
+        "trackKind",
+        "htmlKind",
+        "segments"
+      ]
+    },
+    "capturedContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "captured_fragment",
+            "extracted_text",
+            "extracted_data"
+          ]
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "body": {},
+        "hash": {
+          "$ref": "#/$defs/hash"
+        }
+      },
+      "required": [
+        "kind",
+        "mediaType",
+        "body",
+        "hash"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "extracted_text"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "body": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "body": {
+                "type": "object",
+                "required": [
+                  "image"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mediaType": {
+                "const": "application/json"
+              },
+              "body": {
+                "$ref": "#/$defs/imageCropBody"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "body": {
+                "type": "object",
+                "required": [
+                  "lines"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mediaType": {
+                "const": "application/json"
+              },
+              "body": {
+                "$ref": "#/$defs/ocrResultBody"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "body": {
+                "type": "object",
+                "required": [
+                  "segments"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mediaType": {
+                "const": "application/json"
+              },
+              "body": {
+                "$ref": "#/$defs/captionTrackBody"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordOrigin": {
+          "enum": [
+            "user_confirmed",
+            "legacy_import"
+          ]
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "inputCaptureIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "observedAt": {
+          "$ref": "#/$defs/time"
+        },
+        "result": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "unsupported"
+          ]
+        },
+        "method": {
+          "$ref": "#/$defs/method"
+        },
+        "processedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverage"
+          },
+          "maxItems": 6
+        },
+        "content": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/capturedContent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errorCode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "libraryId",
+        "revision",
+        "createdAt",
+        "recordOrigin",
+        "sourceId",
+        "inputCaptureIds",
+        "observedAt",
+        "result",
+        "method",
+        "processedAt",
+        "coverage",
+        "content",
+        "errorCode"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "createdAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "succeeded"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "content": {
+                "$ref": "#/$defs/capturedContent"
+              },
+              "errorCode": {
+                "type": "null"
+              },
+              "coverage": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "content": {
+                "type": "null"
+              },
+              "coverage": {
+                "maxItems": 0
+              },
+              "errorCode": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              }
+            }
+          }
+        }
+      ]
+    },
+    "selector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "text_quote"
+            },
+            "exact": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60000
+            },
+            "prefix": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 6000
+            },
+            "suffix": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 6000
+            }
+          },
+          "required": [
+            "type",
+            "exact",
+            "prefix",
+            "suffix"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "fragment"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60000,
+              "pattern": "^#"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "media_time"
+            },
+            "startSeconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "endSeconds": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "startSeconds",
+            "endSeconds"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "image_region"
+            },
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "type",
+            "x",
+            "y",
+            "width",
+            "height"
+          ]
+        }
+      ]
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "unverified",
+            "matched",
+            "missing",
+            "ambiguous"
+          ]
+        },
+        "method": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/method"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checkedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "method",
+        "checkedAt"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "unverified"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "type": "null"
+              },
+              "checkedAt": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "method": {
+                "$ref": "#/$defs/method"
+              },
+              "checkedAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordOrigin": {
+          "enum": [
+            "user_confirmed",
+            "legacy_import"
+          ]
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "captureId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selector": {
+          "$ref": "#/$defs/selector"
+        },
+        "fallbackSelectors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/selector"
+          },
+          "maxItems": 20
+        },
+        "match": {
+          "$ref": "#/$defs/match"
+        }
+      },
+      "required": [
+        "id",
+        "libraryId",
+        "revision",
+        "createdAt",
+        "recordOrigin",
+        "sourceId",
+        "captureId",
+        "selector",
+        "fallbackSelectors",
+        "match"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "createdAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "excerpt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "role": {
+          "enum": [
+            "resource",
+            "trigger",
+            "legacy_unknown"
+          ]
+        },
+        "anchorId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin": {
+          "$ref": "#/$defs/origin"
+        }
+      },
+      "required": [
+        "text",
+        "role",
+        "anchorId",
+        "origin"
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordOrigin": {
+          "enum": [
+            "user_confirmed",
+            "legacy_import"
+          ]
+        },
+        "projectId": {
+          "$ref": "#/$defs/id"
+        },
+        "resourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "captureIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "shortTitle": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/context"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "questionState": {
+          "enum": [
+            "open",
+            "resolved",
+            "parked"
+          ]
+        },
+        "followUpState": {
+          "enum": [
+            "none",
+            "later",
+            "resumed",
+            "dismissed"
+          ]
+        },
+        "topicIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "excerpts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/excerpt"
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "id",
+        "libraryId",
+        "revision",
+        "createdAt",
+        "recordOrigin",
+        "projectId",
+        "resourceId",
+        "sourceId",
+        "captureIds",
+        "shortTitle",
+        "context",
+        "reason",
+        "questionState",
+        "followUpState",
+        "topicIds",
+        "excerpts"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "createdAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "topicIds": {
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordOrigin": {
+          "enum": [
+            "user_confirmed",
+            "legacy_import"
+          ]
+        },
+        "projectId": {
+          "$ref": "#/$defs/id"
+        },
+        "fromEntryId": {
+          "$ref": "#/$defs/id"
+        },
+        "toEntryId": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "enum": [
+            "user_linked",
+            "follows_reference",
+            "seeks_explanation",
+            "compares",
+            "unspecified"
+          ]
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "related"
+          ]
+        },
+        "triggerAnchorIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "targetAnchorIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "maxItems": 1000,
+          "uniqueItems": true
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60000
+        },
+        "state": {
+          "enum": [
+            "active",
+            "withdrawn"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "libraryId",
+        "revision",
+        "createdAt",
+        "recordOrigin",
+        "projectId",
+        "fromEntryId",
+        "toEntryId",
+        "type",
+        "role",
+        "triggerAnchorIds",
+        "targetAnchorIds",
+        "note",
+        "state"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "createdAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/revision"
+        },
+        "createdAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recordOrigin": {
+          "enum": [
+            "user_confirmed",
+            "legacy_import"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "maxItems": 100,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "libraryId",
+        "revision",
+        "createdAt",
+        "recordOrigin",
+        "name",
+        "aliases"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "recordOrigin": {
+                "const": "user_confirmed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "createdAt": {
+                "$ref": "#/$defs/time"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "recordRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "projects",
+            "resources",
+            "sources",
+            "captures",
+            "anchors",
+            "entries",
+            "relations",
+            "topics"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "change": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targetRef": {
+          "$ref": "#/$defs/recordRef"
+        },
+        "beforeRevision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "afterRevision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/revision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "targetRef",
+        "beforeRevision",
+        "afterRevision"
+      ]
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targetRef": {
+          "$ref": "#/$defs/recordRef"
+        },
+        "field": {
+          "enum": [
+            "followUpState",
+            "questionState",
+            "relationState",
+            "selectedMetadata"
+          ]
+        },
+        "from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "targetRef",
+        "field",
+        "from",
+        "to"
+      ]
+    },
+    "commit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operationId": {
+          "$ref": "#/$defs/id"
+        },
+        "libraryId": {
+          "$ref": "#/$defs/id"
+        },
+        "generation": {
+          "$ref": "#/$defs/id"
+        },
+        "actorId": {
+          "$ref": "#/$defs/id"
+        },
+        "actorKind": {
+          "const": "user"
+        },
+        "deviceId": {
+          "$ref": "#/$defs/id"
+        },
+        "operation": {
+          "enum": [
+            "create-project",
+            "update-project",
+            "save-entry",
+            "defer-entry",
+            "update-entry",
+            "remove-entry",
+            "mark-later",
+            "dismiss-later",
+            "resume-entry",
+            "add-relation",
+            "withdraw-relation",
+            "update-resource",
+            "purge-resource",
+            "migrate-v1"
+          ]
+        },
+        "requestHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "intentHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "baseRevision": {
+          "$ref": "#/$defs/revision"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "committedAt": {
+          "$ref": "#/$defs/time"
+        },
+        "contractVersion": {
+          "const": "wend-local/2.0"
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/change"
+          },
+          "maxItems": 120000
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          },
+          "maxItems": 120000
+        },
+        "resultRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recordRef"
+          },
+          "maxItems": 120000
+        },
+        "legacySourceHash": {
+          "$ref": "#/$defs/hash"
+        }
+      },
+      "required": [
+        "operationId",
+        "libraryId",
+        "generation",
+        "actorId",
+        "actorKind",
+        "deviceId",
+        "operation",
+        "requestHash",
+        "baseRevision",
+        "revision",
+        "committedAt",
+        "contractVersion",
+        "changes",
+        "transitions",
+        "resultRefs"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "legacySourceHash"
+            ]
+          },
+          "then": {
+            "properties": {
+              "operation": {
+                "const": "migrate-v1"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1253 @@
+{
+  "contractVersion": "wend-local/2.0",
+  "valid": [
+    {
+      "name": "empty-local-library",
+      "library": {
+        "id": "example-library",
+        "generation": "example-generation",
+        "schemaVersion": 2,
+        "contractVersion": "wend-local/2.0",
+        "revision": 0,
+        "localActorId": "example-actor",
+        "deviceId": "example-device",
+        "visibility": "local_private",
+        "projects": [],
+        "resources": [],
+        "sources": [],
+        "captures": [],
+        "anchors": [],
+        "entries": [],
+        "relations": [],
+        "topics": [],
+        "commits": []
+      }
+    },
+    {
+      "name": "legacy-migration-with-unknown-provenance",
+      "library": {
+        "id": "example-library",
+        "generation": "m2-generation-156eed0ee1211fa1d034aef9131185782f2c588d",
+        "schemaVersion": 2,
+        "contractVersion": "wend-local/2.0",
+        "revision": 1,
+        "localActorId": "example-actor",
+        "deviceId": "example-device",
+        "visibility": "local_private",
+        "projects": [
+          {
+            "id": "p",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "name": "Explore",
+            "context": {
+              "goal": "",
+              "question": "Why?"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "d",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "kind": "unknown",
+            "metadata": {
+              "title": {
+                "selectedId": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                "values": [
+                  {
+                    "id": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                    "value": "An article",
+                    "origin": {
+                      "kind": "legacy_import",
+                      "originalField": "Document.title"
+                    }
+                  }
+                ]
+              },
+              "authors": {
+                "selectedId": null,
+                "values": []
+              },
+              "year": {
+                "selectedId": null,
+                "values": []
+              },
+              "doi": {
+                "selectedId": null,
+                "values": []
+              },
+              "citationLabel": {
+                "selectedId": null,
+                "values": []
+              }
+            },
+            "summary": null
+          }
+        ],
+        "sources": [
+          {
+            "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "resourceId": "d",
+            "url": "https://example.test/article#section",
+            "format": "unknown"
+          }
+        ],
+        "captures": [],
+        "anchors": [],
+        "entries": [
+          {
+            "id": "e",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "projectId": "p",
+            "resourceId": "d",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "captureIds": [],
+            "shortTitle": null,
+            "context": {
+              "goal": "",
+              "question": ""
+            },
+            "reason": "Find an explanation.",
+            "questionState": "open",
+            "followUpState": "none",
+            "topicIds": [],
+            "excerpts": [
+              {
+                "text": "Retained legacy words.",
+                "role": "legacy_unknown",
+                "anchorId": null,
+                "origin": {
+                  "kind": "legacy_import",
+                  "originalField": "Entry.quote"
+                }
+              }
+            ]
+          }
+        ],
+        "relations": [],
+        "topics": [],
+        "commits": [
+          {
+            "operationId": "example-migration",
+            "libraryId": "example-library",
+            "generation": "m2-generation-156eed0ee1211fa1d034aef9131185782f2c588d",
+            "actorId": "example-actor",
+            "actorKind": "user",
+            "deviceId": "example-device",
+            "operation": "migrate-v1",
+            "requestHash": "218ac59aac6daee4908a82a9b9cdbc7799c3356ccc274f4d936b63902513d259",
+            "legacySourceHash": "11f622e4f705d40f99a3f1409869edb1e1e92e7fe8229539bacef652233b76a1",
+            "baseRevision": 0,
+            "revision": 1,
+            "committedAt": "2026-10-18T10:00:00.000Z",
+            "contractVersion": "wend-local/2.0",
+            "changes": [
+              {
+                "targetRef": {
+                  "type": "projects",
+                  "id": "p"
+                },
+                "beforeRevision": null,
+                "afterRevision": 1
+              },
+              {
+                "targetRef": {
+                  "type": "resources",
+                  "id": "d"
+                },
+                "beforeRevision": null,
+                "afterRevision": 1
+              },
+              {
+                "targetRef": {
+                  "type": "sources",
+                  "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac"
+                },
+                "beforeRevision": null,
+                "afterRevision": 1
+              },
+              {
+                "targetRef": {
+                  "type": "entries",
+                  "id": "e"
+                },
+                "beforeRevision": null,
+                "afterRevision": 1
+              }
+            ],
+            "transitions": [
+              {
+                "targetRef": {
+                  "type": "entries",
+                  "id": "e"
+                },
+                "field": "followUpState",
+                "from": null,
+                "to": "none"
+              },
+              {
+                "targetRef": {
+                  "type": "entries",
+                  "id": "e"
+                },
+                "field": "questionState",
+                "from": null,
+                "to": "open"
+              }
+            ],
+            "resultRefs": [
+              {
+                "type": "projects",
+                "id": "p"
+              },
+              {
+                "type": "resources",
+                "id": "d"
+              },
+              {
+                "type": "sources",
+                "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac"
+              },
+              {
+                "type": "entries",
+                "id": "e"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "retained-image-and-original-ocr",
+      "note": "Structural/domain example. A complete backup additionally contains the exact image Blob; Blob hash is illustrative.",
+      "library": {
+        "id": "example-library",
+        "generation": "m2-generation-156eed0ee1211fa1d034aef9131185782f2c588d",
+        "schemaVersion": 2,
+        "contractVersion": "wend-local/2.0",
+        "revision": 1,
+        "localActorId": "example-actor",
+        "deviceId": "example-device",
+        "visibility": "local_private",
+        "projects": [
+          {
+            "id": "p",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "name": "Explore",
+            "context": {
+              "goal": "",
+              "question": "Why?"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "d",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "kind": "unknown",
+            "metadata": {
+              "title": {
+                "selectedId": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                "values": [
+                  {
+                    "id": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                    "value": "An article",
+                    "origin": {
+                      "kind": "legacy_import",
+                      "originalField": "Document.title"
+                    }
+                  }
+                ]
+              },
+              "authors": {
+                "selectedId": null,
+                "values": []
+              },
+              "year": {
+                "selectedId": null,
+                "values": []
+              },
+              "doi": {
+                "selectedId": null,
+                "values": []
+              },
+              "citationLabel": {
+                "selectedId": null,
+                "values": []
+              }
+            },
+            "summary": null
+          }
+        ],
+        "sources": [
+          {
+            "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "resourceId": "d",
+            "url": "https://example.test/article#section",
+            "format": "unknown"
+          }
+        ],
+        "captures": [
+          {
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "observedAt": "2026-10-18T10:00:00.000Z",
+            "result": "succeeded",
+            "method": {
+              "name": "example-local-engine",
+              "version": "1"
+            },
+            "processedAt": "2026-10-18T10:00:00.000Z",
+            "errorCode": null,
+            "id": "image",
+            "inputCaptureIds": [],
+            "coverage": [
+              {
+                "component": "image",
+                "extent": "selection"
+              }
+            ],
+            "content": {
+              "kind": "captured_fragment",
+              "mediaType": "application/json",
+              "body": {
+                "image": {
+                  "blobId": "example-blob",
+                  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "mediaType": "image/png",
+                  "width": 100,
+                  "height": 50,
+                  "byteSize": 1000
+                },
+                "screenshot": {
+                  "width": 1000,
+                  "height": 700,
+                  "devicePixelRatio": 2,
+                  "url": "https://example.test/article#section",
+                  "capturedAt": "2026-10-18T10:00:00.000Z"
+                },
+                "selection": {
+                  "x": 10,
+                  "y": 20,
+                  "width": 100,
+                  "height": 50
+                }
+              },
+              "hash": "b3a5d52c34e6727c4d74d3c5ff25035a1edac63a8ac941dd16fbd1d6a3ab32d8"
+            }
+          },
+          {
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "observedAt": "2026-10-18T10:00:00.000Z",
+            "result": "succeeded",
+            "method": {
+              "name": "example-local-engine",
+              "version": "1"
+            },
+            "processedAt": "2026-10-18T10:00:00.000Z",
+            "errorCode": null,
+            "id": "ocr",
+            "inputCaptureIds": [
+              "image"
+            ],
+            "coverage": [
+              {
+                "component": "text",
+                "extent": "selection"
+              }
+            ],
+            "content": {
+              "kind": "extracted_data",
+              "mediaType": "application/json",
+              "body": {
+                "language": "eng",
+                "modelId": "example-model",
+                "text": "Recognized words.",
+                "lines": [
+                  {
+                    "text": "Recognized words.",
+                    "region": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1,
+                      "height": 1
+                    }
+                  }
+                ]
+              },
+              "hash": "c64f2eaa89ef369a804cce5b3510b52762f3cec30286bfe3da7e446f1cd7c42b"
+            }
+          }
+        ],
+        "anchors": [
+          {
+            "id": "ocr-anchor",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "captureId": "ocr",
+            "selector": {
+              "type": "text_quote",
+              "exact": "Recognized words.",
+              "prefix": "",
+              "suffix": ""
+            },
+            "fallbackSelectors": [],
+            "match": {
+              "state": "matched",
+              "method": {
+                "name": "exact-text",
+                "version": "1"
+              },
+              "checkedAt": "2026-10-18T10:00:00.000Z"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "e",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "projectId": "p",
+            "resourceId": "d",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "captureIds": [
+              "ocr"
+            ],
+            "shortTitle": null,
+            "context": {
+              "goal": "",
+              "question": ""
+            },
+            "reason": "Find an explanation.",
+            "questionState": "open",
+            "followUpState": "none",
+            "topicIds": [],
+            "excerpts": [
+              {
+                "text": "Retained legacy words.",
+                "role": "legacy_unknown",
+                "anchorId": null,
+                "origin": {
+                  "kind": "legacy_import",
+                  "originalField": "Entry.quote"
+                }
+              },
+              {
+                "text": "Recognized words.",
+                "role": "resource",
+                "anchorId": "ocr-anchor",
+                "origin": {
+                  "kind": "capture",
+                  "captureId": "ocr"
+                }
+              }
+            ]
+          }
+        ],
+        "relations": [],
+        "topics": [],
+        "commits": []
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "unknown-account-scope",
+      "library": {
+        "id": "example-library",
+        "generation": "example-generation",
+        "schemaVersion": 2,
+        "contractVersion": "wend-local/2.0",
+        "revision": 0,
+        "localActorId": "example-actor",
+        "deviceId": "example-device",
+        "visibility": "local_private",
+        "projects": [],
+        "resources": [],
+        "sources": [],
+        "captures": [],
+        "anchors": [],
+        "entries": [],
+        "relations": [],
+        "topics": [],
+        "commits": [],
+        "accountId": "forbidden"
+      },
+      "expectedCode": "INVALID_DATA"
+    },
+    {
+      "name": "unsupported-contract",
+      "library": {
+        "id": "example-library",
+        "generation": "example-generation",
+        "schemaVersion": 2,
+        "contractVersion": "future",
+        "revision": 0,
+        "localActorId": "example-actor",
+        "deviceId": "example-device",
+        "visibility": "local_private",
+        "projects": [],
+        "resources": [],
+        "sources": [],
+        "captures": [],
+        "anchors": [],
+        "entries": [],
+        "relations": [],
+        "topics": [],
+        "commits": []
+      },
+      "expectedCode": "INVALID_DATA"
+    },
+    {
+      "name": "missing-preferred-source",
+      "library": {
+        "id": "example-library",
+        "generation": "m2-generation-156eed0ee1211fa1d034aef9131185782f2c588d",
+        "schemaVersion": 2,
+        "contractVersion": "wend-local/2.0",
+        "revision": 1,
+        "localActorId": "example-actor",
+        "deviceId": "example-device",
+        "visibility": "local_private",
+        "projects": [
+          {
+            "id": "p",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "name": "Explore",
+            "context": {
+              "goal": "",
+              "question": "Why?"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "d",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "kind": "unknown",
+            "metadata": {
+              "title": {
+                "selectedId": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                "values": [
+                  {
+                    "id": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                    "value": "An article",
+                    "origin": {
+                      "kind": "legacy_import",
+                      "originalField": "Document.title"
+                    }
+                  }
+                ]
+              },
+              "authors": {
+                "selectedId": null,
+                "values": []
+              },
+              "year": {
+                "selectedId": null,
+                "values": []
+              },
+              "doi": {
+                "selectedId": null,
+                "values": []
+              },
+              "citationLabel": {
+                "selectedId": null,
+                "values": []
+              }
+            },
+            "summary": null
+          }
+        ],
+        "sources": [
+          {
+            "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "resourceId": "d",
+            "url": "https://example.test/article#section",
+            "format": "unknown"
+          }
+        ],
+        "captures": [],
+        "anchors": [],
+        "entries": [
+          {
+            "id": "e",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "projectId": "p",
+            "resourceId": "d",
+            "sourceId": "does-not-exist",
+            "captureIds": [],
+            "shortTitle": null,
+            "context": {
+              "goal": "",
+              "question": ""
+            },
+            "reason": "Find an explanation.",
+            "questionState": "open",
+            "followUpState": "none",
+            "topicIds": [],
+            "excerpts": [
+              {
+                "text": "Retained legacy words.",
+                "role": "legacy_unknown",
+                "anchorId": null,
+                "origin": {
+                  "kind": "legacy_import",
+                  "originalField": "Entry.quote"
+                }
+              }
+            ]
+          }
+        ],
+        "relations": [],
+        "topics": [],
+        "commits": [
+          {
+            "operationId": "example-migration",
+            "libraryId": "example-library",
+            "generation": "m2-generation-156eed0ee1211fa1d034aef9131185782f2c588d",
+            "actorId": "example-actor",
+            "actorKind": "user",
+            "deviceId": "example-device",
+            "operation": "migrate-v1",
+            "requestHash": "218ac59aac6daee4908a82a9b9cdbc7799c3356ccc274f4d936b63902513d259",
+            "legacySourceHash": "11f622e4f705d40f99a3f1409869edb1e1e92e7fe8229539bacef652233b76a1",
+            "baseRevision": 0,
+            "revision": 1,
+            "committedAt": "2026-10-18T10:00:00.000Z",
+            "contractVersion": "wend-local/2.0",
+            "changes": [
+              {
+                "targetRef": {
+                  "type": "projects",
+                  "id": "p"
+                },
+                "beforeRevision": null,
+                "afterRevision": 1
+              },
+              {
+                "targetRef": {
+                  "type": "resources",
+                  "id": "d"
+                },
+                "beforeRevision": null,
+                "afterRevision": 1
+              },
+              {
+                "targetRef": {
+                  "type": "sources",
+                  "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac"
+                },
+                "beforeRevision": null,
+                "afterRevision": 1
+              },
+              {
+                "targetRef": {
+                  "type": "entries",
+                  "id": "e"
+                },
+                "beforeRevision": null,
+                "afterRevision": 1
+              }
+            ],
+            "transitions": [
+              {
+                "targetRef": {
+                  "type": "entries",
+                  "id": "e"
+                },
+                "field": "followUpState",
+                "from": null,
+                "to": "none"
+              },
+              {
+                "targetRef": {
+                  "type": "entries",
+                  "id": "e"
+                },
+                "field": "questionState",
+                "from": null,
+                "to": "open"
+              }
+            ],
+            "resultRefs": [
+              {
+                "type": "projects",
+                "id": "p"
+              },
+              {
+                "type": "resources",
+                "id": "d"
+              },
+              {
+                "type": "sources",
+                "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac"
+              },
+              {
+                "type": "entries",
+                "id": "e"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedCode": "INVALID_DATA"
+    },
+    {
+      "name": "invented-capture-excerpt",
+      "library": {
+        "id": "example-library",
+        "generation": "m2-generation-156eed0ee1211fa1d034aef9131185782f2c588d",
+        "schemaVersion": 2,
+        "contractVersion": "wend-local/2.0",
+        "revision": 1,
+        "localActorId": "example-actor",
+        "deviceId": "example-device",
+        "visibility": "local_private",
+        "projects": [
+          {
+            "id": "p",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "name": "Explore",
+            "context": {
+              "goal": "",
+              "question": "Why?"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "d",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "kind": "unknown",
+            "metadata": {
+              "title": {
+                "selectedId": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                "values": [
+                  {
+                    "id": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                    "value": "An article",
+                    "origin": {
+                      "kind": "legacy_import",
+                      "originalField": "Document.title"
+                    }
+                  }
+                ]
+              },
+              "authors": {
+                "selectedId": null,
+                "values": []
+              },
+              "year": {
+                "selectedId": null,
+                "values": []
+              },
+              "doi": {
+                "selectedId": null,
+                "values": []
+              },
+              "citationLabel": {
+                "selectedId": null,
+                "values": []
+              }
+            },
+            "summary": null
+          }
+        ],
+        "sources": [
+          {
+            "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "resourceId": "d",
+            "url": "https://example.test/article#section",
+            "format": "unknown"
+          }
+        ],
+        "captures": [
+          {
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "observedAt": "2026-10-18T10:00:00.000Z",
+            "result": "succeeded",
+            "method": {
+              "name": "example-local-engine",
+              "version": "1"
+            },
+            "processedAt": "2026-10-18T10:00:00.000Z",
+            "errorCode": null,
+            "id": "image",
+            "inputCaptureIds": [],
+            "coverage": [
+              {
+                "component": "image",
+                "extent": "selection"
+              }
+            ],
+            "content": {
+              "kind": "captured_fragment",
+              "mediaType": "application/json",
+              "body": {
+                "image": {
+                  "blobId": "example-blob",
+                  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "mediaType": "image/png",
+                  "width": 100,
+                  "height": 50,
+                  "byteSize": 1000
+                },
+                "screenshot": {
+                  "width": 1000,
+                  "height": 700,
+                  "devicePixelRatio": 2,
+                  "url": "https://example.test/article#section",
+                  "capturedAt": "2026-10-18T10:00:00.000Z"
+                },
+                "selection": {
+                  "x": 10,
+                  "y": 20,
+                  "width": 100,
+                  "height": 50
+                }
+              },
+              "hash": "b3a5d52c34e6727c4d74d3c5ff25035a1edac63a8ac941dd16fbd1d6a3ab32d8"
+            }
+          },
+          {
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "observedAt": "2026-10-18T10:00:00.000Z",
+            "result": "succeeded",
+            "method": {
+              "name": "example-local-engine",
+              "version": "1"
+            },
+            "processedAt": "2026-10-18T10:00:00.000Z",
+            "errorCode": null,
+            "id": "ocr",
+            "inputCaptureIds": [
+              "image"
+            ],
+            "coverage": [
+              {
+                "component": "text",
+                "extent": "selection"
+              }
+            ],
+            "content": {
+              "kind": "extracted_data",
+              "mediaType": "application/json",
+              "body": {
+                "language": "eng",
+                "modelId": "example-model",
+                "text": "Recognized words.",
+                "lines": [
+                  {
+                    "text": "Recognized words.",
+                    "region": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1,
+                      "height": 1
+                    }
+                  }
+                ]
+              },
+              "hash": "c64f2eaa89ef369a804cce5b3510b52762f3cec30286bfe3da7e446f1cd7c42b"
+            }
+          }
+        ],
+        "anchors": [
+          {
+            "id": "ocr-anchor",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "captureId": "ocr",
+            "selector": {
+              "type": "text_quote",
+              "exact": "Recognized words.",
+              "prefix": "",
+              "suffix": ""
+            },
+            "fallbackSelectors": [],
+            "match": {
+              "state": "matched",
+              "method": {
+                "name": "exact-text",
+                "version": "1"
+              },
+              "checkedAt": "2026-10-18T10:00:00.000Z"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "e",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "projectId": "p",
+            "resourceId": "d",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "captureIds": [
+              "ocr"
+            ],
+            "shortTitle": null,
+            "context": {
+              "goal": "",
+              "question": ""
+            },
+            "reason": "Find an explanation.",
+            "questionState": "open",
+            "followUpState": "none",
+            "topicIds": [],
+            "excerpts": [
+              {
+                "text": "Retained legacy words.",
+                "role": "legacy_unknown",
+                "anchorId": null,
+                "origin": {
+                  "kind": "legacy_import",
+                  "originalField": "Entry.quote"
+                }
+              },
+              {
+                "text": "Invented words.",
+                "role": "resource",
+                "anchorId": "ocr-anchor",
+                "origin": {
+                  "kind": "capture",
+                  "captureId": "ocr"
+                }
+              }
+            ]
+          }
+        ],
+        "relations": [],
+        "topics": [],
+        "commits": []
+      },
+      "expectedCode": "INVALID_DATA"
+    },
+    {
+      "name": "crop-outside-original-screenshot",
+      "library": {
+        "id": "example-library",
+        "generation": "m2-generation-156eed0ee1211fa1d034aef9131185782f2c588d",
+        "schemaVersion": 2,
+        "contractVersion": "wend-local/2.0",
+        "revision": 1,
+        "localActorId": "example-actor",
+        "deviceId": "example-device",
+        "visibility": "local_private",
+        "projects": [
+          {
+            "id": "p",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "name": "Explore",
+            "context": {
+              "goal": "",
+              "question": "Why?"
+            }
+          }
+        ],
+        "resources": [
+          {
+            "id": "d",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "kind": "unknown",
+            "metadata": {
+              "title": {
+                "selectedId": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                "values": [
+                  {
+                    "id": "m2-value-3925194c308084eff4aed42d0f3c5d1f66aa30d7",
+                    "value": "An article",
+                    "origin": {
+                      "kind": "legacy_import",
+                      "originalField": "Document.title"
+                    }
+                  }
+                ]
+              },
+              "authors": {
+                "selectedId": null,
+                "values": []
+              },
+              "year": {
+                "selectedId": null,
+                "values": []
+              },
+              "doi": {
+                "selectedId": null,
+                "values": []
+              },
+              "citationLabel": {
+                "selectedId": null,
+                "values": []
+              }
+            },
+            "summary": null
+          }
+        ],
+        "sources": [
+          {
+            "id": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "resourceId": "d",
+            "url": "https://example.test/article#section",
+            "format": "unknown"
+          }
+        ],
+        "captures": [
+          {
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "observedAt": "2026-10-18T10:00:00.000Z",
+            "result": "succeeded",
+            "method": {
+              "name": "example-local-engine",
+              "version": "1"
+            },
+            "processedAt": "2026-10-18T10:00:00.000Z",
+            "errorCode": null,
+            "id": "image",
+            "inputCaptureIds": [],
+            "coverage": [
+              {
+                "component": "image",
+                "extent": "selection"
+              }
+            ],
+            "content": {
+              "kind": "captured_fragment",
+              "mediaType": "application/json",
+              "body": {
+                "image": {
+                  "blobId": "example-blob",
+                  "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "mediaType": "image/png",
+                  "width": 100,
+                  "height": 50,
+                  "byteSize": 1000
+                },
+                "screenshot": {
+                  "width": 1000,
+                  "height": 700,
+                  "devicePixelRatio": 2,
+                  "url": "https://example.test/article#section",
+                  "capturedAt": "2026-10-18T10:00:00.000Z"
+                },
+                "selection": {
+                  "x": 999,
+                  "y": 20,
+                  "width": 100,
+                  "height": 50
+                }
+              },
+              "hash": "b3a5d52c34e6727c4d74d3c5ff25035a1edac63a8ac941dd16fbd1d6a3ab32d8"
+            }
+          },
+          {
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "observedAt": "2026-10-18T10:00:00.000Z",
+            "result": "succeeded",
+            "method": {
+              "name": "example-local-engine",
+              "version": "1"
+            },
+            "processedAt": "2026-10-18T10:00:00.000Z",
+            "errorCode": null,
+            "id": "ocr",
+            "inputCaptureIds": [
+              "image"
+            ],
+            "coverage": [
+              {
+                "component": "text",
+                "extent": "selection"
+              }
+            ],
+            "content": {
+              "kind": "extracted_data",
+              "mediaType": "application/json",
+              "body": {
+                "language": "eng",
+                "modelId": "example-model",
+                "text": "Recognized words.",
+                "lines": [
+                  {
+                    "text": "Recognized words.",
+                    "region": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 1,
+                      "height": 1
+                    }
+                  }
+                ]
+              },
+              "hash": "c64f2eaa89ef369a804cce5b3510b52762f3cec30286bfe3da7e446f1cd7c42b"
+            }
+          }
+        ],
+        "anchors": [
+          {
+            "id": "ocr-anchor",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "user_confirmed",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "captureId": "ocr",
+            "selector": {
+              "type": "text_quote",
+              "exact": "Recognized words.",
+              "prefix": "",
+              "suffix": ""
+            },
+            "fallbackSelectors": [],
+            "match": {
+              "state": "matched",
+              "method": {
+                "name": "exact-text",
+                "version": "1"
+              },
+              "checkedAt": "2026-10-18T10:00:00.000Z"
+            }
+          }
+        ],
+        "entries": [
+          {
+            "id": "e",
+            "libraryId": "example-library",
+            "revision": 1,
+            "createdAt": "2026-10-18T10:00:00.000Z",
+            "recordOrigin": "legacy_import",
+            "projectId": "p",
+            "resourceId": "d",
+            "sourceId": "m2-source-6d8f66e4bafc6c12027ba0e2283340bdd763faac",
+            "captureIds": [
+              "ocr"
+            ],
+            "shortTitle": null,
+            "context": {
+              "goal": "",
+              "question": ""
+            },
+            "reason": "Find an explanation.",
+            "questionState": "open",
+            "followUpState": "none",
+            "topicIds": [],
+            "excerpts": [
+              {
+                "text": "Retained legacy words.",
+                "role": "legacy_unknown",
+                "anchorId": null,
+                "origin": {
+                  "kind": "legacy_import",
+                  "originalField": "Entry.quote"
+                }
+              },
+              {
+                "text": "Recognized words.",
+                "role": "resource",
+                "anchorId": "ocr-anchor",
+                "origin": {
+                  "kind": "capture",
+                  "captureId": "ocr"
+                }
+              }
+            ]
+          }
+        ],
+        "relations": [],
+        "topics": [],
+        "commits": []
+      },
+      "expectedCode": "INVALID_DATA"
+    }
+  ]
+}

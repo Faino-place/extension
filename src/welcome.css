@@ -1,0 +1,253 @@
+/* Faino welcome tour, opened once after install.
+   Eight short pages, scrolled one at a time, then a closing page in its own form.
+   Each page: a demo scene (src/welcome-scenes.css), a headline, numbered steps that match the pins in the scene.
+   The scene plays once when its page comes into view (and again on click); nothing loops.
+   Tokens follow styles.css and DESIGN.md. Design source: discovery-design/mockups/m60 and m59 (closing E). */
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-wght-normal.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-opsz-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-opsz-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("../fonts/fraunces-vf-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#fff,#17151d);
+  --ink:light-dark(#1c1533,#ece9f5);
+  --sub:light-dark(#4a4560,#c9c4da);
+  --muted:light-dark(#6b6680,#9c97ae);
+  --line:light-dark(rgba(28,21,51,.12),rgba(236,233,245,.14));
+  --accent:light-dark(#55389e,#b9a5f0);
+  --accent-ink:light-dark(#fff,#17151d);
+  --accent-wash:light-dark(#f1edf9,#2a2538);
+  --lime:#c9f0a0;
+  --deep:#3a2470;
+  --sans:"Source Sans 3","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Newsreader","Songti SC","Noto Serif SC","STSong","SimSun",Georgia,serif;
+  --display:"Fraunces","Songti SC","Noto Serif SC","STSong",Georgia,serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --col:min(440px,calc(100vw - 40px));
+  --step:2.4s; --t0:1s; /* time between the numbered steps of a scene */
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+
+/* Top bar */
+.top{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;z-index:3;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{width:26px;height:26px}
+
+/* The feed */
+.reels{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}
+.reels::-webkit-scrollbar{display:none}
+.reel{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:grid;place-items:center;overflow:hidden}
+.col{width:var(--col);display:flex;flex-direction:column;padding:56px 0 28px;max-height:100dvh}
+
+/* Scene: the 220 x 236 demo, scaled to the column (welcome.js sets --k) */
+.scene{position:relative;width:min(100%,calc(52dvh * 220 / 236));aspect-ratio:220/236;align-self:flex-start;border:1px solid light-dark(rgba(0,0,0,.09),rgba(255,255,255,.12));border-radius:6px;overflow:hidden;background:#fff;
+  box-shadow:0 22px 44px -26px rgba(28,21,51,.45);cursor:pointer;flex:none}
+.meta{width:min(100%,calc(52dvh * 220 / 236));display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:22px}
+.meta .count{margin:0}
+.replay{display:inline-flex;align-items:center;gap:6px;padding:4px 2px;border:0;background:none;color:var(--muted);font:500 13px var(--sans);cursor:pointer;border-radius:4px}
+.replay svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:rotate .5s var(--ease)}
+.replay:hover{color:var(--accent)}
+.replay:hover svg{rotate:-200deg}
+.replay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{margin:22px 0 0;font:italic 14px var(--serif);color:var(--muted)}
+h2{font:400 clamp(24px,3.6vh,29px)/1.14 var(--display);letter-spacing:-.012em;margin:8px 0 0;text-wrap:balance}
+:lang(zh) h2{letter-spacing:0;line-height:1.3;font-weight:500}
+.sub{margin:10px 0 0;font:italic 15px/1.45 var(--serif);color:var(--sub)}
+.begin{margin:auto 0 0;padding-top:20px;font:italic 13px var(--serif);color:var(--muted)}
+
+/* Hand-drawn marks: a ring around a word, or a line under it */
+.mk{position:relative;display:inline-block;white-space:nowrap}
+.mk svg{position:absolute;overflow:visible;pointer-events:none}
+.mk.ring svg{left:-9%;top:-14%;width:118%;height:128%}
+.mk.under svg{left:0;bottom:-.16em;width:100%;height:.3em}
+.mk path,.mk ellipse{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+
+/* Numbered steps, matching the pins in the scene */
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.steps li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.steps li b{flex:none;width:19px;height:19px;border-radius:50%;background:var(--lime);color:var(--deep);font:600 11px/19px var(--sans);text-align:center;box-shadow:0 0 0 1px var(--deep);position:relative;top:-1px}
+.steps li em{font-style:normal;color:var(--muted)}
+
+/* Engraved cut-outs in the margins (hidden when there is no margin) */
+.cut{position:absolute;left:calc(50% + var(--x));top:var(--top);width:var(--w);rotate:var(--rot);opacity:.85;pointer-events:none;user-select:none}
+@media (prefers-color-scheme:dark){.cut{filter:invert(.88)}}
+@media (max-width:1100px){.cut{display:none}}
+
+/* Progress rail */
+.rail{position:fixed;left:calc(50% + var(--col) / 2 + 48px);top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;font:italic 13px var(--serif);color:var(--muted);transition:opacity .3s}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ticks button{display:block;width:3px;height:16px;padding:0;border:0;border-radius:2px;background:var(--line)}
+.ticks button[aria-current="step"]{background:var(--accent);height:26px}
+.ticks button:disabled{cursor:default}
+body.at-end .rail{opacity:0;pointer-events:none}
+@media (max-width:620px){.rail{left:auto;right:10px}.col{padding-top:60px}}
+
+/* Page 2: the set-up gate (real controls) */
+.gate{display:grid;gap:8px;padding:6px 0 0}
+.gk{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);transition:background .3s,border-color .3s,opacity .3s}
+.gk>i{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font:600 11px var(--sans);font-style:normal;color:var(--accent);box-shadow:inset 0 0 0 1.2px var(--accent)}
+.gk b{display:block;font-weight:600;font-size:15px}
+.gk small{display:block;font:italic 14px/1.4 var(--serif);color:var(--muted);margin-top:2px}
+.gk.done{border-color:light-dark(#b9de93,#4e6b37);background:light-dark(#f7fbf1,#1f261a)}
+.gk.done>i{background:var(--lime);color:var(--deep);box-shadow:0 0 0 1px var(--deep)}
+.gk.dim{opacity:.5}
+.ga{margin-top:9px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:4px;padding:7px 13px;font-weight:600;font-size:13.5px}
+.ga:disabled{display:none}
+.gk.done .ga{display:none}
+.skip{margin-top:auto;align-self:flex-start;background:none;border:0;padding:16px 0 0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.skip:hover{color:var(--ink)}
+
+/* Closing page, after the guide */
+.reel-close{grid-template-columns:minmax(0,460px) minmax(0,560px);gap:64px;place-content:center;align-items:center;padding:0 48px}
+.close-text{padding:40px 0}
+.ey{margin:0;font:italic 14px var(--serif);color:var(--muted)}
+.big{font-size:clamp(34px,5.4vh,46px);line-height:1.02;letter-spacing:-.015em}
+.lead{margin:14px 0 0;max-width:30em;font:15px/1.55 var(--serif);color:var(--sub)}
+.actions{display:flex;gap:20px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:4px;padding:10px 17px;font-weight:600;font-size:14px}
+.primary:hover{filter:brightness(1.08)}
+.ghost,.link{background:none;border:0;padding:0;color:var(--sub);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.link{color:var(--accent);cursor:pointer}
+.link.quiet{color:var(--sub)}
+.ghost:hover,.link:hover{color:var(--ink)}
+.note{margin:10px 0 0;font-size:13px;min-height:1.4em;color:var(--muted)}
+.more{margin-top:44px}
+.more h3{margin:8px 0 0;font:400 clamp(21px,3vh,25px)/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
+:lang(zh) .more h3{font-weight:500;letter-spacing:0;line-height:1.35}
+.soon{margin:14px 0 0;font:italic 14px var(--serif);color:var(--muted)}
+.close-art{align-self:center}
+.plate{display:block;width:min(560px,46vw,calc(84dvh * 580 / 570));height:auto}
+.plate .field circle{animation:twinkle 3.8s ease-in-out infinite}
+.plate .rim{stroke:var(--line)}
+.plate .sky-line{fill:none;stroke:#ede8ff;stroke-width:.9}
+.plate .horizon{stroke:var(--ink);stroke-width:.6;opacity:.45}
+.plate .plumb{stroke:#9c8bdf;stroke-width:.8;stroke-dasharray:1.5 3.5}
+.plate .ground-line{fill:none;stroke:var(--accent);stroke-width:1.1}
+.plate .start{fill:var(--paper);stroke:var(--accent);stroke-width:1.3}
+.plate .win-rim{fill:none;stroke:var(--accent);stroke-width:1.2}
+.plate image{filter:grayscale(1) contrast(1.1)}
+.plate .ev-kind{font:600 10px var(--sans);fill:var(--accent)}
+.plate .ev-name{font:italic 14px var(--serif);fill:var(--ink)}
+.plate .plate-cap{font:italic 12.5px var(--serif);fill:var(--muted)}
+.plate .win,.plate .start{transform-box:fill-box;transform-origin:center}
+@media (max-width:900px){
+  .reel-close{grid-template-columns:1fr;padding:64px 20px 24px;overflow-y:auto;place-content:start center}
+  .close-art{justify-self:center}
+  .plate{width:min(520px,calc(100vw - 40px))}
+}
+
+
+/* Cursor and click ripples inside a scene (moved by welcome.js), and a selection that sweeps across a word */
+.dm .cursor{position:absolute;left:0;top:0;width:13px;height:13px;z-index:20;pointer-events:none;opacity:0;
+  background:no-repeat 0 0/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 2l13 8-6 1.4L7 17z' fill='%231c201f' stroke='white' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.dm .ripple{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:1.6px solid #55389e;background:#55389e14;z-index:19;pointer-events:none;opacity:0}
+.dm .ripple.right{border-color:#1a73e8}
+.dm .pg mark.sweep{background:linear-gradient(#55389e2e,#55389e2e) no-repeat 0 0/100% 100%}
+
+/* Motion. Without it every scene simply shows its final state. */
+.dm .s1{--d:var(--t0)}.dm .s2{--d:calc(var(--t0) + var(--step))}.dm .s3{--d:calc(var(--t0) + 2 * var(--step))}.dm .s4{--d:calc(var(--t0) + 3 * var(--step))}
+.steps .s1{--d:var(--t0)}.steps .s2{--d:calc(var(--t0) + var(--step))}.steps .s3{--d:calc(var(--t0) + 2 * var(--step))}.steps .s4{--d:calc(var(--t0) + 3 * var(--step))}
+@media (prefers-reduced-motion:no-preference){
+  .reel:not(.is-on) .fx:is(.rise,.fade,.zoom,.glow,.drop){opacity:0}
+  .reel:not(.is-on) .fx.draw{stroke-dasharray:1;stroke-dashoffset:1}
+  .reel:not(.is-on) .dm mark.sweep{background-size:0 100%}
+  .reel.is-on .dm mark.sweep{animation:sweep 1s cubic-bezier(.45,.05,.25,1) var(--d) both}
+  .reel:not(.is-on) .mk svg :is(path,ellipse){stroke-dasharray:1;stroke-dashoffset:1}
+  .reel.is-on .fx{animation-delay:var(--d,0s);animation-duration:.8s;animation-timing-function:var(--ease);animation-fill-mode:both}
+  .reel.is-on .rise{animation-name:rise}
+  .reel.is-on .fade{animation-name:fade}
+  .reel.is-on .zoom{animation-name:pop}
+  .reel.is-on .glow{animation-name:glow;animation-duration:1.4s}
+  .reel.is-on .press{animation-name:press;animation-duration:.6s}
+  .reel.is-on .draw{stroke-dasharray:1;animation-name:draw;animation-duration:2.4s;animation-timing-function:ease-in-out}
+  .reel.is-on .drop{animation-name:drop;animation-duration:1.4s;animation-timing-function:ease-in}
+  .reel.is-on .mk svg :is(path,ellipse){stroke-dasharray:1;animation:draw 1s ease-in-out 1.2s both}
+  .reel.is-on .steps li b{animation:lit .6s var(--ease) var(--d) both}
+  .reel.is-on .steps li span{animation:read .6s var(--ease) var(--d) both}
+  .reel.is-on .dm .pin{animation-duration:.7s}
+}
+@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{opacity:0;scale:.2}65%{opacity:1;scale:1.3}to{opacity:1;scale:1}}
+@keyframes glow{0%{opacity:0}40%{opacity:1;background:#e3f6cf}to{opacity:1}}
+@keyframes press{45%{scale:.86;filter:brightness(1.25)}}
+@keyframes read{from{color:var(--muted)}to{color:var(--ink)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drop{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes lit{from{background:var(--paper);color:var(--muted);box-shadow:0 0 0 1px var(--line)}to{background:var(--lime);color:var(--deep);box-shadow:0 0 0 1px var(--deep)}}
+@keyframes sweep{from{background-size:0 100%}to{background-size:100% 100%}}
+@keyframes twinkle{50%{opacity:.12}}
+@media (prefers-reduced-motion:reduce){.plate .field circle{animation:none}}
+
+/* Scene parts that are not in the m60 mockup (see SCENE and EDITS in tools/build-welcome.py). */
+.dm .tbar{position:absolute;left:0;top:0;right:0;height:17px;display:flex;align-items:center;gap:5px;padding:0 6px;border-bottom:1px solid var(--hair);background:#FAFAFA}
+.dm .tbar .url{flex:1;height:9px;border-radius:5px;background:#F1F1F1;font:5px/9px var(--mono);color:#888;padding-left:5px;white-space:nowrap;overflow:hidden}
+.dm .tbar .tbi{width:10px;height:10px;border-radius:2px;display:grid;place-items:center;font:700 7px/1 var(--display);color:var(--violet)}
+.dm .pw{position:absolute;left:0;top:17px;bottom:0;right:42%}
+.dm .card{border:1px dashed rgba(0,0,0,.28);border-radius:2px;padding:3px 4px;margin-top:4px}
+.dm .card .st{display:block;font:600 4.4px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:1px}
+.dm .card b{display:block;font:500 6.4px/1.2 var(--serif)}
+.dm .card small{display:block;font:5px var(--sans);color:var(--mute);margin-top:1px}
+.dm .selp{position:absolute;width:86px;background:#fff;border:1px solid var(--hair);border-radius:3px;box-shadow:0 6px 14px -4px #1C201F33;padding:3px;font:5.6px var(--sans);color:var(--violet);z-index:4}
+.dm .selp b{display:block;color:#121212;font-weight:600;margin:0 3px 2px}
+.dm .selp div{padding:2px 3px;border-radius:2px}
+.dm .selp .on{background:var(--wash)}
+.dm .ctl .cc{margin-left:3px;padding:0 2px;border:1px solid currentColor;border-radius:1px;font-size:4px;line-height:5px}
+.dm .side .exp{left:auto;right:3px;top:150px;width:90px}
+.dm .side .exp div{font-size:5px;padding:1.5px 3px}
+@media (prefers-reduced-motion:no-preference){
+  .reel.is-on .dm .narrow{animation-name:narrow;animation-duration:.7s}
+  .reel.is-on .dm .slide{animation-name:slidein;animation-duration:.7s}
+  .reel.is-on .dm .cam.fit{animation:fitzoom 4.8s 7.5s both}
+  .reel.is-on .dm .ed.draw{animation-duration:var(--dur,.6s);animation-timing-function:ease-in-out}
+  .reel.is-on .dm:has(.cam) .pin:is(.s1,.s2){animation:pop .7s var(--ease) var(--d) both,pinaway 4.8s ease-in-out 7.4s forwards}
+}
+@keyframes narrow{from{right:0}}
+@keyframes slidein{from{translate:101% 0}}
+/* Fit, as in the panel: the view glides to the selected step and its parent, holds, then a second press glides back to the whole map. */
+@keyframes fitzoom{0%{transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}21%{transform:translate(-355px,-565px) scale(1.8)}79%{transform:translate(-355px,-565px) scale(1.8);animation-timing-function:cubic-bezier(.65,0,.35,1)}100%{transform:none}}
+@keyframes pinaway{0%{opacity:1}8%,80%{opacity:0}96%,100%{opacity:1}}
+
+/* Page 7: the path map drawn the way the panel draws it (src/lib/graph.js): dot, serif title, site; concepts in a gap on the line. */
+.dm .pm{position:absolute;inset:0;width:100%;height:100%}
+.dm .cam{transform-box:view-box;transform-origin:0 0}
+.dm .pm .ed{fill:none;stroke:#7E68BE;stroke-width:1.6}
+.dm .pm .dot{fill:var(--violet)}
+.dm .pm .dot.sel{fill:var(--lime);stroke:var(--deep);stroke-width:2.2}
+.dm .pm .ttl{font:400 15px var(--serif);fill:#121212}
+.dm .pm .dom{font:12px var(--sans);fill:#616161}
+.dm .pm .pl{font:12px var(--sans);fill:#555}
+.dm .pm .hit{fill:transparent}
+.dm .pm .selr{fill:#F2F9EA}
+.dm .bmap .hd .tools{display:flex;gap:6px;align-items:center;font:500 6px var(--sans);color:var(--mute);letter-spacing:0;text-transform:none}
+.dm .bmap .hd .tools i{font-style:normal}
+.dm .bmap .hd .tools u{text-decoration:none;padding:1px 3px;border-radius:2px;color:var(--deep);background:var(--wash)}
+
+/* Closing page: a bigger send-off, a bigger "One more thing", and the butterflies (welcome.js, flock). */
+.reel-close{overflow-x:hidden}
+.close-text{position:relative}
+.reel-close .big{font-size:clamp(52px,9vh,86px);line-height:.98;letter-spacing:-.02em}
+.reel-close .lead{font-size:17px;margin-top:18px}
+.reel-close .more{margin-top:44px}
+.reel-close .more-ey{font:italic 400 clamp(30px,4.6vh,40px)/1.05 var(--display);color:var(--ink);letter-spacing:-.01em}
+.reel-close .more h3{margin-top:12px}
+.flock{position:absolute;inset:0;pointer-events:none;z-index:2}
+.flock .bug{position:absolute;display:block}
+.flock .bug img{display:block;width:100%;mix-blend-mode:multiply}
+@media (max-width:760px){.flock .b5,.flock .b6{display:none}}
+.more-ey .dots{display:inline-flex;margin-left:.04em}
+.more-ey .dots i{font-style:normal;display:inline-block;animation:dot 1.4s ease-in-out infinite}
+.more-ey .dots i:nth-child(2){animation-delay:.18s}.more-ey .dots i:nth-child(3){animation-delay:.36s}
+@keyframes dot{0%,60%,100%{opacity:.2;translate:0 0}30%{opacity:1;translate:0 -.14em}}
+.more h3 .swap{font-style:italic;font-weight:400;white-space:nowrap;color:var(--accent);box-shadow:inset 0 -.12em 0 color-mix(in srgb,var(--lime) 80%,transparent)}
+@media (prefers-reduced-motion:reduce){.more-ey .dots i{animation:none;opacity:1}}
+.more.is-paused .dots i{animation-play-state:paused}
+.motion-toggle{display:block;margin-top:10px;font-size:12px;font-weight:500}
+.motion-toggle[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

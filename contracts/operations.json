@@ -1,0 +1,303 @@
+{
+  "contractVersion": "wend-local/2.0",
+  "actorKind": "user",
+  "recordRefTypes": [
+    "projects",
+    "resources",
+    "sources",
+    "captures",
+    "anchors",
+    "entries",
+    "relations",
+    "topics"
+  ],
+  "request": {
+    "required": [
+      "operationId",
+      "libraryId",
+      "generation",
+      "actorId",
+      "actorKind",
+      "operation",
+      "contractVersion",
+      "baseRevision",
+      "preconditions",
+      "proposal"
+    ],
+    "optional": [
+      "intentHash"
+    ],
+    "proposal": {
+      "input": "Operation-specific accepted input; unknown fields rejected",
+      "ids": "Stable generated IDs prepared outside the transaction"
+    }
+  },
+  "operations": [
+    {
+      "name": "create-project",
+      "inputFields": [
+        "name",
+        "question",
+        "goal",
+        "untitled"
+      ],
+      "effect": "New Project",
+      "preconditions": [],
+      "transition": null
+    },
+    {
+      "name": "update-project",
+      "inputFields": [
+        "projectId",
+        "patch"
+      ],
+      "effect": "Project name/context",
+      "preconditions": [
+        "projects:<projectId>"
+      ],
+      "transition": null
+    },
+    {
+      "name": "save-entry",
+      "inputFields": [
+        "projectId",
+        "newProject",
+        "target",
+        "parentId",
+        "shortTitle",
+        "conceptNames",
+        "quote",
+        "source",
+        "reason",
+        "question",
+        "goal",
+        "captureIds",
+        "excerpts",
+        "captures",
+        "anchors",
+        "triggerAnchorIds",
+        "evidence",
+        "doiLookup",
+        "metadataOrigins",
+        "quoteCapture"
+      ],
+      "effect": "Accepted material, access location, optional retained evidence, Entry and primary Relation",
+      "preconditions": [
+        "projects:<projectId> unless new",
+        "entries:<parentId> if supplied",
+        "every existing record changed or deleted by the complete proposal"
+      ],
+      "transition": "initial followUpState none"
+    },
+    {
+      "name": "defer-entry",
+      "inputFields": [
+        "projectId",
+        "newProject",
+        "target",
+        "parentId",
+        "shortTitle",
+        "conceptNames",
+        "quote",
+        "source",
+        "reason",
+        "question",
+        "goal",
+        "captureIds",
+        "excerpts",
+        "captures",
+        "anchors",
+        "triggerAnchorIds",
+        "evidence",
+        "doiLookup",
+        "metadataOrigins",
+        "quoteCapture"
+      ],
+      "effect": "Same atomic scope as save; continuation remains on the original Entry",
+      "preconditions": [
+        "projects:<projectId> unless new",
+        "entries:<parentId> if supplied",
+        "every existing record changed or deleted by the complete proposal"
+      ],
+      "transition": "initial followUpState later"
+    },
+    {
+      "name": "update-entry",
+      "inputFields": [
+        "entryId",
+        "patch"
+      ],
+      "effect": "Entry intent/excerpts/topics/question state and explicit primary parent",
+      "preconditions": [
+        "entries:<entryId>"
+      ],
+      "transition": "questionState changes only on explicit patch"
+    },
+    {
+      "name": "remove-entry",
+      "inputFields": [
+        "entryId"
+      ],
+      "effect": "Remove Entry and its incident Relations; shared material survives",
+      "preconditions": [
+        "entries:<entryId>"
+      ],
+      "transition": "children become roots"
+    },
+    {
+      "name": "mark-later",
+      "inputFields": [
+        "entryId"
+      ],
+      "effect": "Existing Entry follow-up intention",
+      "preconditions": [
+        "entries:<entryId>"
+      ],
+      "transition": "none/resumed/dismissed -> later; already later is a no-op"
+    },
+    {
+      "name": "dismiss-later",
+      "inputFields": [
+        "entryId"
+      ],
+      "effect": "Existing deferred Entry",
+      "preconditions": [
+        "entries:<entryId>"
+      ],
+      "transition": "later -> dismissed"
+    },
+    {
+      "name": "resume-entry",
+      "inputFields": [
+        "entryId"
+      ],
+      "effect": "Deferred Entry after successful browser action",
+      "preconditions": [
+        "entries:<entryId>"
+      ],
+      "transition": "later -> resumed; questionState unchanged"
+    },
+    {
+      "name": "add-relation",
+      "inputFields": [
+        "projectId",
+        "fromEntryId",
+        "toEntryId",
+        "type",
+        "role",
+        "triggerAnchorIds",
+        "targetAnchorIds",
+        "note"
+      ],
+      "effect": "Independent Project-local connection",
+      "preconditions": [
+        "entries:<fromEntryId>",
+        "entries:<toEntryId>"
+      ],
+      "transition": "initial relation state active"
+    },
+    {
+      "name": "withdraw-relation",
+      "inputFields": [
+        "relationId"
+      ],
+      "effect": "Existing Relation",
+      "preconditions": [
+        "relations:<relationId>"
+      ],
+      "transition": "active -> withdrawn"
+    },
+    {
+      "name": "update-resource",
+      "inputFields": [
+        "resourceId",
+        "patch"
+      ],
+      "effect": "User metadata correction appended with explicit selection; Summary replacement",
+      "preconditions": [
+        "resources:<resourceId>"
+      ],
+      "transition": null
+    },
+    {
+      "name": "purge-resource",
+      "inputFields": [
+        "resourceId",
+        "scope"
+      ],
+      "effect": "Material, access locations, retained evidence, Blobs and direct dependants under explicit exact scope",
+      "preconditions": [
+        "resources:<resourceId>",
+        "entries/relations in reviewed affected scope"
+      ],
+      "transition": "incomplete or changed scope rejected"
+    },
+    {
+      "name": "migrate-v1",
+      "inputFields": [],
+      "effect": "Validated separate v1 candidate, fixed IDs, legacy provenance and receipt; activated atomically",
+      "preconditions": [],
+      "transition": "new generation; entries followUpState none"
+    }
+  ],
+  "lifecycle": [
+    {
+      "name": "restore",
+      "boundary": "Full validated target backup or v1 migration candidate; compare active generation/revision, replace generation and activate atomically"
+    },
+    {
+      "name": "clear",
+      "boundary": "Replace active formal data and Blobs with an empty Library under a fresh generation; no ordinary old receipts retained"
+    }
+  ],
+  "patchFields": {
+    "update-project": [
+      "name",
+      "question",
+      "goal"
+    ],
+    "update-entry": [
+      "reason",
+      "question",
+      "goal",
+      "status",
+      "questionState",
+      "shortTitle",
+      "conceptNames",
+      "parentId",
+      "excerpts",
+      "context"
+    ],
+    "update-resource": [
+      "summary",
+      "metadata"
+    ]
+  },
+  "stateRules": {
+    "questionState": [
+      "open",
+      "resolved",
+      "parked"
+    ],
+    "followUpState": [
+      "none",
+      "later",
+      "resumed",
+      "dismissed"
+    ],
+    "relationState": [
+      "active",
+      "withdrawn"
+    ],
+    "newEntryQuestionState": "open",
+    "newEntryTopicLimit": 2,
+    "legacyUnrelatedEditPreservesAllTopics": true
+  },
+  "retry": "Identical prepared requests return original receipt with current existence state. Changed scope/content under the same operationId is rejected. Retry of deleted result never recreates it.",
+  "preparedFields": {
+    "ids": "Stable operation-derived object IDs generated before the write transaction",
+    "metadataOrigins": "Acquisition/lookup/user origins resolved before hashing",
+    "quoteCapture": "Fixed retained selection when confirmation preserves actual acquired text",
+    "blobManifest": "Prepared exact binary fingerprints included in the request hash"
+  }
+}
